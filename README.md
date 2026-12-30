@@ -23,3 +23,6 @@ The rotating black wireframe octahedron offers practical setup guidance in speec
 ## Explore the fictional studio
 
 Select Sample data to open Tasks first. Twelve fictional tasks include routine admin, invoicing, payroll, month-end close, meeting-derived actions and monthly SOP reviews. Search or filter by owner, status, type and due range; select a task to view its details, and follow related SOP links. SOP Watch illustrates a weekly evidence review: drift, recurring questions that need a new SOP, and monthly reviews due. The sample also shows five team members, four client hour recaps, six tools and five KPIs. All sample records and Syncs are illustrative; no reminders, scheduled agents, account connections or source updates are running. Setup data stays separate and local until you explicitly configure an authorized shared source.
+
+
+Fresh visits open in fictional Sample data. The octahedron guide’s **Set up my dashboard** starts the real setup quiz. Your own local setup is separate and resumes after returning; sample records are never copied into your setup. Tasks show a recurring cadence chip and next due date, with a recurring/one-time filter.
