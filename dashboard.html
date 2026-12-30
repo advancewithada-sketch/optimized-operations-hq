@@ -463,9 +463,32 @@ textarea.qtext{font:inherit;resize:vertical;min-height:84px}
 .mascot .oct,.mascot:hover .oct{filter:none;animation:none;transition:none}
 @media(prefers-reduced-motion:reduce){.toc-wire-logo{transform:none!important}}
 </style>
+<style>
+.ai-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:12px 16px;margin:14px 0}
+.ai-launch .mode-choice{display:flex;flex-wrap:wrap;gap:6px}
+.ai-launch button,.ai-actions a,.ai-actions button{min-height:44px;font-size:14px}
+.ai-launch [aria-pressed="true"]{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.ai-launch p{margin:0;font-size:14px;color:var(--muted);flex:1 1 210px}
+.ai-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ai-actions a{display:inline-flex;align-items:center;text-decoration:none}
+.ai-actions a:focus-visible,.ai-launch button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#aiBuilderDialog{max-width:min(680px,calc(100vw - 32px));width:100%;max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);border-radius:var(--r2);padding:20px;background:var(--panel);color:var(--ink)}
+#aiBuilderDialog::backdrop{background:rgba(0,0,0,.44)}
+#aiBuilderDialog h2{font-size:23px;margin:0 0 8px}
+#aiBuilderDialog p{font-size:14px;line-height:1.55}
+#aiBuilderDialog textarea{resize:vertical;min-height:240px;width:100%;max-width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);font:14px/1.5 ui-monospace,monospace}
+#aiBuilderDialog .ai-close{float:right;min-height:44px}
+.sample-disclaimer{margin-bottom:12px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--accent-soft);font-size:14px}
+@media(max-width:520px){.ai-launch>button{width:100%}.ai-launch .mode-choice{width:100%}.ai-launch .mode-choice button{flex:1}.ai-actions>*{flex:1 1 145px;justify-content:center}#aiBuilderDialog{padding:14px}}
+</style>
 </head>
 <body>
 <div class="wrap">
+  <section class="ai-launch" aria-label="Template mode">
+    <div class="mode-choice" role="group" aria-label="Choose setup or sample data"><button class="btn" id="modeSetup" type="button" aria-pressed="true">Setup</button><button class="btn" id="modeSample" type="button" aria-pressed="false">Sample data</button></div>
+    <p id="modeInfo" role="status">Start with setup. This preview saves only in your browser; your finished board should use your own Google Sheet. Samples are never saved.</p>
+    <button class="btn primary" id="aiBuilder" type="button">Build this with AI</button>
+  </section>
   <div id="heroSetup"></div>
   <header class="top">
     <div>
@@ -481,6 +504,15 @@ textarea.qtext{font:inherit;resize:vertical;min-height:84px}
 </div>
 <div class="scrim" id="scrim" hidden><div class="modal" role="dialog" aria-modal="true" id="modal"></div></div>
 <div class="toast" id="toast" hidden role="status"></div>
+<dialog id="aiBuilderDialog" aria-labelledby="aiBuilderTitle">
+  <button type="button" class="btn ai-close" id="aiBuilderClose" aria-label="Close build prompt">Close</button>
+  <h2 id="aiBuilderTitle">Build this with AI</h2>
+  <p>Copy the starter prompt, then open ChatGPT or Claude and paste it in. The prompt contains only generic instructions, not your answers, metrics or connected account data.</p>
+  <label for="aiBuilderPrompt">Prompt preview</label>
+  <textarea id="aiBuilderPrompt" readonly spellcheck="false"></textarea>
+  <div class="ai-actions"><button type="button" class="btn primary" id="aiBuilderCopy">Copy prompt</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT</a><a class="btn" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Open Claude</a><a class="btn" href="https://github.com/advancewithada-sketch/optimized-operations-hq" target="_blank" rel="noopener noreferrer">View GitHub template</a></div>
+  <p id="aiBuilderStatus" role="status" aria-live="polite"></p>
+</dialog>
 <script>
 var INDUSTRIES=[
  ["agency","Agencies","M4 10h3l7-4v12l-7-4H4zM7 14l1 5"],
@@ -591,8 +623,19 @@ function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 function when(iso){var d=new Date(iso);if(isNaN(d))return esc(iso||"");var m=Math.round((Date.now()-d)/6e4);if(m<60)return m<1?"just now":m+" min ago";var h=Math.round(m/60);if(h<24)return h+"h ago";return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
 
 /* ---------- data: the artifact database when there is one, this browser otherwise ---------- */
+var MODE="setup";
+var SAMPLE={
+  sops:[{title:"Client kickoff checklist",area:"Clients",owner:"Example lead",reviewed:"2026-01-08"}],
+  rhythm:[{task:"Weekly capacity review",every:"Weekly",owner:"Example operator",status:"To do"}],
+  actions:[{action:"Review onboarding handoff",owner:"Example lead",meeting:"Sample weekly meeting",status:"Open"}],
+  team:[{name:"Example operator",role:"Operations",hours:"32",booked:"24",notes:"Fictional"}],
+  client_hours:[{client:"Sample Studio",plan:"20",used:"12",month:"2026-01",source:"Illustration only"}],
+  tools:[{tool:"Example task tracker",cost:"25",owner:"Example operator",used:"Yes"}],
+  kpis:[{metric:"Sample on-time delivery (%)",target:"95",actual:"92",week:"2026-01-05",source:"Fictional"}],
+  sync_feed:[{by:"Example sync",status:"ok",summary:"Illustrative completed run; no real integration",at:"2026-01-05T12:00:00Z"}]
+};
 var DB=null,DATA={},COLS=[];Object.keys(C.sections).forEach(function(k){if(COLS.indexOf(C.sections[k].col)<0)COLS.push(C.sections[k].col)});COLS.push("sync_feed");
-function rows(col){var m=DATA[col]||{};return Object.keys(m).map(function(id){return Object.assign({id:id},m[id])})}
+function rows(col){if(MODE==="sample")return (SAMPLE[col]||[]).map(function(x){return Object.assign({},x)});var m=DATA[col]||{};return Object.keys(m).map(function(id){return Object.assign({id:id},m[id])})}
 function addRow(col,o){o.created=new Date().toISOString();if(DB)return DB.collection(col).add(o).catch(function(){toast("Couldn't save. Try again.")});
   var m=DATA[col]=DATA[col]||{};m["r"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)]=o;put("col."+col,m);render()}
 function delRow(col,id){if(DB)return DB.doc(col+"/"+id).delete().catch(function(){toast("Couldn't delete.")});delete DATA[col][id];put("col."+col,DATA[col]);render()}
@@ -726,19 +769,32 @@ function syncHTML(){var R=rows("sync_feed").sort(function(a,b){return String(b.a
   if(!R.length)return h+'<div class="setup st-none"><div class="su-top"><span class="chip setupchip">Not connected yet</span></div><h3>No automation has reported yet</h3><p>Turn on your automations in step 4. The first report shows up here after the first run.</p><div class="su-act"><button type="button" class="sbtn" data-obstep="4"><span class="tag">Set up</span>Open step 4</button></div></div>';
   return h+'<div class="feed">'+R.slice(0,60).map(function(r){return '<div class="fd '+esc(r.status||"ok")+'"><span class="dot" aria-hidden="true"></span><div><b>'+esc(r.by||r.job||"Automation")+"</b> "+esc(r.summary||"")+(r.detail?"<br><small>"+esc(r.detail)+"</small>":"")+"</div><small>"+when(r.at)+"</small></div>"}).join("")+"</div>"}
 
+function sampleHTML(k){
+  var R=rows(k==="sync"?"sync_feed":C.sections[k].col);
+  var fields=k==="sync"?[["by","Automation"],["summary","Summary"],["status","Status"]]:C.sections[k].fields;
+  return '<div class="sample-disclaimer"><b>Sample data only.</b> These fictional records illustrate how the board works. They are read-only and never stored or connected to your accounts.</div><div class="sec-head"><div><h2>'+esc(k==="sync"?"Syncs":C.sections[k].name)+'</h2><p>Example records</p></div></div><div class="tw"><table><thead><tr>'+fields.map(function(f){return '<th scope="col">'+esc(f[1])+'</th>'}).join("")+'</tr></thead><tbody>'+R.map(function(r){return '<tr>'+fields.map(function(f){return '<td>'+esc(r[f[0]])+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>';
+}
+function setMode(mode){
+  MODE=mode; $("modeSetup").setAttribute("aria-pressed",String(mode==="setup")); $("modeSample").setAttribute("aria-pressed",String(mode==="sample"));
+  $("modeInfo").textContent=mode==="sample"?"Fictional, read-only examples; nothing is saved. Switch back to Setup to continue your own board.":"Start with setup. This preview saves only in your browser; your finished board should use your own Google Sheet. Samples are never saved.";
+  render();
+}
 function render(){
+  $("heroSetup").hidden=MODE==="sample";$("quizBtn").hidden=MODE==="sample";
   var bt=boardTitle(),w=bt.split(/\s+/);$("boardName").innerHTML=w.length>1?esc(w.slice(0,-1).join(" "))+" <em>"+esc(w[w.length-1])+"</em>":esc(bt);document.title=bt;
   $("brandLine").textContent=((A().biz||"").trim()||"Your business")+" · "+C.brandSuffix;
   var hs=stepper();if($("heroSetup").dataset.h!==hs){$("heroSetup").innerHTML=hs;$("heroSetup").dataset.h=hs}
   var P=picked(),order=KEYS.filter(function(k){return P.indexOf(k)>=0}).concat(KEYS.filter(function(k){return P.indexOf(k)<0}));
   if(!TAB||(TAB!=="sync"&&!C.sections[TAB]))TAB=order[0];
   var lastG=null;$("tabs").innerHTML=order.map(function(k){var s=C.sections[k],g=P.indexOf(k)>=0?s.group0||"":"Not in your plan",sep=g!==lastG&&g?'<span class="tabsep" aria-hidden="true">'+esc(g)+"</span>":"";lastG=g;
-    var cls=ST.off?"":P.indexOf(k)<0?"ss-skip":ST.secs[k]?"ss-done":"ss-none";return sep+'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(TAB===k)+'" class="'+cls+'">'+esc(s.name)+(rows(s.col).length?' <span class="cnt">'+rows(s.col).length+"</span>":"")+"</button>"}).join("")+
+    var cls=(MODE==="sample"||ST.off)?"":P.indexOf(k)<0?"ss-skip":ST.secs[k]?"ss-done":"ss-none";return sep+'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(TAB===k)+'" class="'+cls+'">'+esc(s.name)+(rows(s.col).length?' <span class="cnt">'+rows(s.col).length+"</span>":"")+"</button>"}).join("")+
     '<span class="tabsep" aria-hidden="true">System</span><button type="button" role="tab" data-tab="sync" aria-selected="'+(TAB==="sync")+'">Syncs</button>';
   $("tabLegend").hidden=!!ST.off;document.body.classList.toggle("setup-off",!!ST.off);
-  $("root").innerHTML=TAB==="sync"?syncHTML():sectionHTML(TAB)}
+  $("tabLegend").hidden=MODE==="sample"||!!ST.off;
+  $("root").innerHTML=MODE==="sample"?sampleHTML(TAB):TAB==="sync"?syncHTML():sectionHTML(TAB)}
 
 document.addEventListener("click",function(e){var t=e.target.closest("button,[data-goto]");if(!t)return;var d=t.dataset;
+  if(MODE==="sample"&&!d.tab&&!d.goto)return;
   if(d.hype!==undefined){hypeI=(hypeI+1)%C.hype.length;var w=t.closest(".m-hype");if(w)w.outerHTML=hypeHTML();return}
   if(d.obstep)openStep(+d.obstep);else if(d.tab)go(d.tab);else if(d.goto)go(d.goto);
   else if(d.add)addForm(d.add);else if(d.cps){var p=secPrompt(d.cps);openModal(head("Prompt for "+C.sections[d.cps].name)+'<div class="qbody"><p>Paste this into Claude. It shows you the list of changes and waits for your yes.</p><div class="prompt">'+esc(p)+'</div><div class="qnav"><span></span><button type="button" class="btn primary" id="cpb">Copy</button></div></div>');$("cpb").onclick=function(){copy(p)}}
@@ -748,6 +804,24 @@ document.addEventListener("click",function(e){var t=e.target.closest("button,[da
   else if(d.hide!==undefined){ST.hid=true;save()}else if(d.show!==undefined){ST.hid=false;save()}
   else if(t.id==="quizBtn"){if(ST.off){ST.off=false;ST.hid=false;save()}quiz()}
   else if(d.phases!==undefined){var a=A(),pt=C.projectTypes.filter(function(x){return x[0]===a.ptype})[0];if(!pt)return;pt[2].forEach(function(ph,i){addRow("milestones",{milestone:ph,project:a.project||"",phase:String(i+1),due:"",status:"Not started"})});toast("Added "+pt[2].length+" starter phases. Rename or delete any.")}});
+$("modeSetup").onclick=function(){setMode("setup")};
+$("modeSample").onclick=function(){setMode("sample")};
+var aiDialog=$("aiBuilderDialog"), aiPrompt=$("aiBuilderPrompt");
+aiPrompt.value=[
+  "Help me create my own Operations HQ using this public template: https://github.com/advancewithada-sketch/optimized-operations-hq",
+  "Clone or download the repository and inspect its README and files first. If the repository is unavailable, stop and ask me for its source rather than guessing. Adapt my own copy; preserve the original.",
+  "Interview me one step at a time about my brand and colours, team and responsibilities, workflows and operating rhythm, systems and tools, reporting needs and KPIs. Ask what data sources I own and which sections matter.",
+  "Start with fictional, clearly labelled example data and a setup-first view. Never invent or present example records as my business metrics. Use my own Google Sheet as the source of truth for the finished board, not browser-only storage. Help me choose or create a Sheet I own, map its columns, show data freshness and reconcile sync failures. No live connection is configured in this public template.",
+  "Propose the exact changes, data model, deployment and access controls. Wait for my specific approval before connecting anything or making changes. Only connect systems through explicit, authorized sign-in and narrow least-privilege access. Do not request credentials in chat, share private records or metrics, publish private information, send messages or enable automation without my explicit approval.",
+  "Keep real data separate from samples; private by default. Check desktop and mobile, keyboard controls, source accuracy and failure states. Show me a working preview and test results before deployment. Walk me through each next step."
+].join("\n\n");
+$("aiBuilder").onclick=function(){ $("aiBuilderStatus").textContent="";aiDialog.showModal(); $("aiBuilderCopy").focus()};
+$("aiBuilderClose").onclick=function(){aiDialog.close()};
+aiDialog.addEventListener("close",function(){$("aiBuilder").focus()});
+$("aiBuilderCopy").onclick=async function(){
+  try{await navigator.clipboard.writeText(aiPrompt.value);$("aiBuilderStatus").textContent="Copied. Paste into your AI chat after opening it."}
+  catch(e){aiPrompt.focus();aiPrompt.select();$("aiBuilderStatus").textContent="Prompt selected. Press Ctrl+C or Command+C to copy."}
+};
 boot();
 })();
 </script>
