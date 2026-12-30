@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Optimized Operations HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#f6f7f9;--panel:#ffffff;--panel2:#f0f2f5;--ink:#16181d;--muted:#5d6470;--line:#dde1e7;--line2:#c9ced6;
+  --accent:#3b5bdb;--accent-ink:#ffffff;--accent-soft:#e7ecfd;
+  --ok:#1f7a44;--ok-soft:#e2f3e8;--warn:#8a5a00;--warn-soft:#fbf0d6;--bad:#a8322a;--bad-soft:#f8e3e1;--info:#1d5f8a;--info-soft:#e0eef7;
+  --hot:#fbe9b5;--hot-ink:#5c4500;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:10px;--r2:14px;--shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111318;--panel:#1a1d24;--panel2:#22262f;--ink:#e8eaef;--muted:#9aa2b1;--line:#2c313b;--line2:#3a404c;
+  --accent:#8ea2ff;--accent-ink:#0d1020;--accent-soft:#252c4a;
+  --ok:#6fd49a;--ok-soft:#1c3327;--warn:#f0c463;--warn-soft:#3a3020;--bad:#f2928a;--bad-soft:#3d2422;--info:#8cc6ee;--info-soft:#1d2f3d;
+  --hot:#4a3d14;--hot-ink:#f8de8c;--shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111318;--panel:#1a1d24;--panel2:#22262f;--ink:#e8eaef;--muted:#9aa2b1;--line:#2c313b;--line2:#3a404c;
+  --accent:#8ea2ff;--accent-ink:#0d1020;--accent-soft:#252c4a;
+  --ok:#6fd49a;--ok-soft:#1c3327;--warn:#f0c463;--warn-soft:#3a3020;--bad:#f2928a;--bad-soft:#3d2422;--info:#8cc6ee;--info-soft:#1d2f3d;
+  --hot:#4a3d14;--hot-ink:#f8de8c;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+img,svg{max-width:100%}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+h1{font-size:26px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:20px;font-weight:650}
+h3{font-size:16px;font-weight:650}
+h4{font-size:14px;font-weight:650}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.mono{font-family:var(--mono);font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;gap:8px}
+.grow{flex:1 1 auto;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
+.panel.flat{box-shadow:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.btn,.b{border:1px solid var(--line2);background:var(--panel);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:500;line-height:1.3;white-space:nowrap}
+.btn:hover,.b:hover{border-color:var(--accent)}
+.btn.primary,.b.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled,.b:disabled{opacity:.5;cursor:not-allowed}
+.lnk{background:none;border:0;padding:0;color:var(--accent);font-size:13px;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.iconbtn{border:1px solid var(--line2);background:var(--panel);border-radius:8px;width:32px;height:32px;display:inline-grid;place-items:center;font-size:16px}
+select,input[type=text],input[type=search],input[type=url],input[type=date],input[type=number],input[type=email],textarea{border:1px solid var(--line2);background:var(--panel);border-radius:8px;padding:6px 10px;font-size:13px;max-width:100%;min-width:0}
+textarea{width:100%;resize:vertical}
+label{font-size:12px;font-weight:600;color:var(--muted)}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld input,.fld select,.fld textarea{width:100%}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:500;white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.chip.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.chip.info{background:var(--info-soft);color:var(--info);border-color:transparent}
+.chip.acc{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.chip.hot{background:var(--hot);color:var(--hot-ink);border-color:transparent}
+.notice{border:1px dashed var(--line2);border-radius:var(--r);padding:14px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.notice strong{color:var(--ink)}
+.warnbox{border:1px solid var(--warn);background:var(--warn-soft);color:var(--warn);border-radius:var(--r);padding:10px 12px;font-size:13px}
+.autonote{border:1px dashed var(--line2);border-radius:var(--r);padding:10px 12px;font-size:13px;color:var(--muted)}
+.autonote b{color:var(--ink)}
+.autonote ul{margin:6px 0 0;padding-left:18px}
+.stat{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);min-width:110px}
+.stat b{font-size:20px;font-weight:700}
+.stat span{font-size:12px;color:var(--muted)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:var(--panel);padding:6px 10px;font-size:13px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.tablewrap{overflow-x:auto;max-width:100%}
+details>summary{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;z-index:60;max-width:calc(100% - 32px)}
+.scrim{position:fixed;inset:0;background:rgba(10,12,16,.45);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);width:100%;max-width:640px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.modal .mhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.demo{background:var(--warn-soft);color:var(--warn);border-bottom:1px solid var(--line);font-size:13px;padding:6px 16px;text-align:center}
+
+/* header */
+header.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;padding:8px 0 14px}
+header.top h1 em{font-style:normal;color:var(--accent)}
+.topright{display:flex;flex-direction:column;align-items:flex-end;gap:8px;min-width:0}
+@media (max-width:640px){.topright{align-items:stretch;width:100%}}
+.syncpill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:2px 10px;text-decoration:none;color:var(--muted);vertical-align:middle;margin-left:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block;flex:none}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.bad{background:var(--bad)}
+.keepup{display:inline-flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-top:8px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:6px 12px}
+.keepup b{font-size:18px}
+.synclive{font-size:12px;color:var(--muted);max-width:360px;text-align:right}
+@media (max-width:640px){.synclive{text-align:left;max-width:none}}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+nav.tabs button{border:1px solid transparent;background:none;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:500;color:var(--muted)}
+nav.tabs button[aria-selected="true"]{background:var(--panel);border-color:var(--line);color:var(--ink);box-shadow:var(--shadow)}
+nav.tabs .tabsep{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:0 4px 0 10px}
+nav.tabs .tabsep.first{padding-left:0}
+.cnt{display:inline-block;min-width:18px;padding:0 5px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px;text-align:center;margin-left:4px}
+section.ox{display:flex;flex-direction:column;gap:14px}
+.sechead{display:flex;flex-direction:column;gap:4px}
+.sechead p{max-width:78ch;color:var(--muted)}
+
+/* content calendar */
+.strip{display:flex;gap:6px;flex-wrap:wrap}
+.strip button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;font-size:12px}
+.strip button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.monthnav{display:flex;gap:6px;align-items:center}
+.monthnav .lbl{font-weight:650;min-width:130px;text-align:center}
+.calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.calgrid .dow{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;padding:2px 4px}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:92px;padding:4px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.day.out{opacity:.45}
+.day.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.day .dn{font-size:11px;font-weight:600;color:var(--muted)}
+.piece{display:block;width:100%;text-align:left;border:1px solid var(--line);border-left:3px solid var(--line2);background:var(--panel2);border-radius:6px;padding:3px 5px;font-size:11.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.piece .t{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.piece .s{display:block;color:var(--muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-not_started{border-left-color:var(--line2)}.st-in_progress{border-left-color:var(--info)}.st-review{border-left-color:var(--warn)}.st-revisions{border-left-color:var(--bad)}.st-approved{border-left-color:var(--accent)}.st-scheduled{border-left-color:#7b61d1}.st-completed{border-left-color:var(--ok)}.st-not_done{border-left-color:var(--muted);opacity:.6}
+.piece.opt{border-style:dashed}
+@media (max-width:760px){
+  .calgrid{grid-template-columns:1fr}
+  .calgrid .dow{display:none}
+  .day{min-height:0}
+  .day.empty{display:none}
+}
+.taskday{display:flex;flex-direction:column;gap:6px}
+.task{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px 10px}
+.task input{margin-top:3px}
+.pie{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bars{display:flex;flex-direction:column;gap:6px}
+.barrow{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:12px}
+.track{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;background:var(--accent);border-radius:999px}
+.fill.ok{background:var(--ok)}.fill.warn{background:var(--warn)}
+.steps{display:flex;flex-direction:column;gap:4px}
+.steps label{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);font-size:13px}
+
+/* symposium */
+.rooms{display:flex;gap:4px;flex-wrap:wrap}
+.rooms button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:500}
+.rooms button .n{font-family:var(--mono);font-size:10px;color:var(--muted);margin-right:6px}
+.rooms button[aria-selected="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.gravbar{border:1px solid var(--line);border-radius:var(--r2);background:var(--panel);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.gravstmt{font-size:18px;font-weight:650}
+.idea{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.idea h4{font-size:14px;overflow-wrap:anywhere}
+.idea .sum{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.idea .whyup{margin:0;font-size:12px;color:var(--ink)}.idea .whyup .eyebrow{margin-right:4px}
+.idea .chips{display:flex;gap:4px;flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border:1px dashed var(--warn);border-radius:var(--r);padding:8px;background:var(--warn-soft)}
+@media (max-width:700px){.pair{grid-template-columns:1fr}}
+.list{display:flex;flex-direction:column;gap:10px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters .q{flex:1 1 220px}
+.pickcard{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pickcard.filmed{opacity:.7}
+.pk{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.pickcard ol{margin:4px 0 0;padding-left:20px;font-size:13px}
+.nudge{font-size:13px;font-style:italic;color:var(--muted)}
+.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+@media (max-width:900px){.weekgrid{grid-template-columns:1fr}}
+.wday{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:8px;display:flex;flex-direction:column;gap:6px;min-height:110px;min-width:0}
+.wday.today{border-color:var(--accent)}
+.vcard{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:6px 8px;text-align:left;display:flex;flex-direction:column;gap:3px;width:100%;min-width:0}
+.vcard b{font-size:12.5px;overflow-wrap:anywhere}
+.stg{display:flex;gap:2px;align-items:center;flex-wrap:wrap;font-size:11px}
+.stg i{width:10px;height:4px;border-radius:2px;background:var(--line2)}
+.stg i.on{background:var(--accent)}
+.stg b{margin-left:4px;font-weight:600;font-size:11px}
+.mx{display:grid;grid-template-columns:120px repeat(4,minmax(0,1fr));gap:4px;font-size:13px}
+.mx>div{border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--panel);text-align:center}
+.mx .h{background:none;border:0;font-weight:600;color:var(--muted);font-size:12px}
+.mx .sig{background:var(--accent-soft);border-color:var(--accent)}
+.mx button{background:none;border:0;font-weight:700;font-size:16px;color:var(--accent)}
+@media (max-width:600px){.mx{grid-template-columns:80px repeat(4,minmax(0,1fr));font-size:11px}}
+.rule{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);display:flex;flex-direction:column;gap:4px}
+.gti{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:4px;background:var(--panel2)}
+.gti b{font-size:15px}
+.gtd{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;align-self:flex-start}
+.gtd.rising{background:var(--ok-soft);color:var(--ok)}.gtd.steady{background:var(--panel);color:var(--muted);border:1px solid var(--line)}.gtd.falling{background:var(--bad-soft);color:var(--bad)}.gtd.low,.gtd.unknown{background:var(--panel);color:var(--muted);border:1px dashed var(--line2)}
+.chart svg text{fill:var(--muted);font-size:11px;font-family:var(--body)}
+
+/* outreach */
+.person{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.person h4{overflow-wrap:anywhere}
+.ladder{display:flex;gap:6px;flex-wrap:wrap}
+.ladder .rung{flex:1 1 120px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);font-size:12px}
+.ladder .rung b{display:block;font-size:13px}
+.copybox{border:1px solid var(--line);border-radius:8px;background:var(--panel2);padding:8px 10px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.subtabs{display:flex;gap:4px;flex-wrap:wrap}
+.subtabs button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:13px}
+.subtabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.feed{display:flex;flex-direction:column;gap:8px}
+.feeditem{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.feeditem .d{font-size:13px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.wip{border:2px dotted var(--line2);border-radius:var(--r2);padding:14px}
+footer.foot{border-top:1px solid var(--line);margin-top:28px;padding:16px 0 28px;font-size:13px;color:var(--muted);text-align:center}
+
+
+/* ---------- setup layer v2: a setup bar, three action buttons per section, a quiz per section ---------- */
+.setupbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 14px;background:var(--accent-soft);color:var(--ink);border-bottom:1px solid var(--line);font-size:13px;padding:8px 16px;text-align:center}
+.setupbar b{font-weight:600}
+.setupbar .seg button{font-size:12px;padding:4px 10px}
+.setupbar .sbtn-demo{display:inline-block;border:1.5px dashed var(--accent);border-radius:999px;padding:0 8px;color:var(--accent);font-weight:600;background:var(--panel)}
+/* the one look every setup button shares: dashed accent outline + a small "Set up" tag */
+.sbtn{position:relative;display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--accent)!important;background:var(--panel);color:var(--accent);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:transform .1s ease-out,background-color .15s}
+.sbtn:hover{background:var(--accent-soft)}.sbtn:active{transform:scale(.97)}
+.sbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sbtn .tag{font-size:9px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 6px}
+.sbtn.done{border-style:solid!important;color:var(--ok);border-color:var(--ok)!important}
+.sbtn.done .tag{background:var(--ok)}
+.sbtn.solid{background:var(--accent);color:var(--accent-ink)}.sbtn.solid .tag{background:var(--accent-ink);color:var(--accent)}
+.sbtn .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;line-height:1;flex:none}
+.sbtn.solid .num{background:var(--accent-ink);color:var(--accent)}
+.sbtn.done .num{background:var(--ok);color:#fff}
+.sbtn.nextup{box-shadow:0 0 0 4px var(--accent-soft),0 0 0 6px var(--accent);animation:nextup 1.8s ease-in-out infinite;margin-bottom:28px}
+.sbtn.nextup::after{content:"Do this next";position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:2px 8px;pointer-events:none;z-index:5}
+@keyframes nextup{0%,100%{box-shadow:0 0 0 4px var(--accent-soft),0 0 0 6px var(--accent)}50%{box-shadow:0 0 0 7px var(--accent-soft),0 0 0 9px var(--accent)}}
+@media (prefers-reduced-motion:reduce){.sbtn.nextup{animation:none}}
+.stage .n .numc{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:11px;margin-right:6px}
+.stage.isdone .n .numc{background:var(--ok)}
+
+/* setup progress bar */
+.sprog{border:1px solid var(--line);background:var(--panel);border-radius:var(--r2);padding:12px 16px;margin:10px 0 4px;display:grid;gap:10px}
+.sprog .sp-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;justify-content:space-between}
+.sprog .sp-t{font-weight:600;font-size:14px}
+.sprog .sp-s{font-size:13px;color:var(--muted)}
+.sprog .sp-s.ok{color:var(--ok);font-weight:600}.sprog .sp-s.warn{color:var(--warn);font-weight:600}
+.sprog .track{position:relative;height:12px;border-radius:999px;background:var(--line);overflow:visible;margin-top:16px}
+.topright .row{align-items:flex-start}
+.sprog .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--accent);transition:width .3s ease}
+.sprog .minm{position:absolute;top:-5px;bottom:-5px;width:0;border-left:2px dashed var(--ink)}
+.sprog .minm span{position:absolute;top:-18px;left:4px;font-size:11px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.sprog .musts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px}
+.sprog .musts .k{font-weight:600;color:var(--muted);margin-right:2px}
+.sprog .must{border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.sprog .must.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.sprog .must.ok::before{content:"\2713  "}
+.sprog .must.no::before{content:"\25CB  ";color:var(--bad)}
+.sprog .must.no{border-color:var(--bad);color:var(--ink)}
+.sprog .sp-hide{background:none;border:0;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.sprog .fill{transition:none}}
+/* section setup: three stages */
+.setup{border:1.5px dashed var(--accent);border-radius:var(--r2);background:linear-gradient(180deg,var(--accent-soft),var(--panel) 70%);padding:16px 18px;display:grid;gap:12px;margin:0 0 14px}
+.setup .su-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.setup .su-k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.setup h3{margin:0;font-size:18px;line-height:1.25}
+.setup p{margin:0;font-size:14px;line-height:1.55;color:var(--muted);max-width:68ch}
+.setup .su-need{font-size:12px;color:var(--muted)}.setup .su-need b{color:var(--ink);font-weight:600}
+.setup.rec{border-style:solid;box-shadow:0 0 0 3px var(--accent-soft)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.stages{grid-template-columns:1fr}}
+.stage{border:1px solid var(--line);background:var(--panel);border-radius:var(--r);padding:12px;display:grid;gap:6px;align-content:start}
+.stage .n{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+.stage.isdone{border-color:var(--ok)}.stage.isdone .n{color:var(--ok)}
+.stage b{font-size:15px}
+.stage .ben{font-size:13px;color:var(--muted);line-height:1.5}
+.stage .sbtn{justify-self:start;margin-top:4px}
+.sacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;font-size:12px;color:var(--muted)}
+.sacts .k{font-weight:600;margin-right:2px}
+.chip.setupchip{background:var(--panel);border:1px dashed var(--accent);color:var(--accent)}
+.sband{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;border:1px solid var(--line);border-left:4px solid var(--line2);background:var(--panel);border-radius:var(--r);padding:8px 12px;margin:0 0 12px}
+.sband.st-none{border-left-color:var(--accent);border-style:dashed solid dashed solid}.sband.st-part{border-left-color:var(--warn)}.sband.st-done{border-left-color:var(--ok)}
+.sband .sb-act{margin-left:auto}
+.sitems{display:inline-flex;flex-wrap:wrap;gap:6px}
+.sitem{font:inherit;font-size:12px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);border-radius:999px;padding:3px 10px;cursor:pointer}
+.sitem.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+span.sitem{cursor:default}
+.setup .su-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.setup.st-part{border-color:var(--warn)}.setup.st-done{border-style:solid;border-color:var(--ok)}
+.sd-panel{outline:1.5px dashed var(--accent);outline-offset:-1px;position:relative}
+.sd-panel::before{content:none;position:absolute;top:8px;right:10px;font-size:11px;font-weight:600;color:var(--accent);background:var(--panel);border:1px dashed var(--accent);border-radius:999px;padding:1px 8px;z-index:1}
+.sd-empty{color:var(--ink)!important}
+.sbtn.sd-go{margin:8px 0 0;align-self:flex-start}
+.sd-stat{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.sp-fin .sd-done{animation:sdreveal .5s cubic-bezier(.32,.72,0,1) both}
+@keyframes sdreveal{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sp-fin .sd-done{animation:none}}
+.setup-off #quizBtn,.setup-off .linkbar [data-links],.setup-off .linkbar .lk-why{display:none!important}
+.sd-back{margin:0 0 10px}
+.optl{display:block;font-size:11px;color:var(--muted);margin-top:4px;font-weight:500}
+.mascot{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.mascot .m-oct{flex:none;width:30px;height:50px;display:block;animation:octbob 3.2s ease-in-out infinite}
+.mascot .oct{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 0 5px rgba(80,130,255,.8)) drop-shadow(0 0 14px rgba(40,90,240,.5)) drop-shadow(0 6px 8px rgba(6,18,63,.35));animation:octglow 2.6s ease-in-out infinite}
+@keyframes octglow{0%,100%{filter:drop-shadow(0 0 5px rgba(59,110,255,.6)) drop-shadow(0 0 10px rgba(40,90,240,.3))}50%{filter:drop-shadow(0 0 9px rgba(90,140,255,.95)) drop-shadow(0 0 20px rgba(40,90,240,.6))}}
+.mascot .bubble{position:relative;background:var(--panel);border:1.5px solid var(--ink);border-radius:16px;padding:8px 12px;font-size:13px;line-height:1.45;color:var(--ink);max-width:46ch;box-shadow:3px 3px 0 var(--ink)}
+.mascot .bubble::before,.mascot .bubble::after{content:"";position:absolute;width:0;height:0;border-style:solid}
+.mascot .bubble::before{left:-11px;bottom:11px;border-width:8px 11px 8px 0;border-color:transparent var(--ink) transparent transparent}
+.mascot .bubble::after{left:-7px;bottom:13.5px;border-width:5.5px 8px 5.5px 0;border-color:transparent var(--panel) transparent transparent}
+.mascot .bubble b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.mascot.m-sm .m-oct{width:22px;height:37px}.mascot.m-sm .bubble{font-size:12.5px;padding:6px 10px;box-shadow:2px 2px 0 var(--ink)}
+.mascot.m-band{flex-basis:100%}
+.sprog .mascot.m-bar{margin-bottom:2px}
+@keyframes octbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.pb-spark{transform-box:fill-box;transform-origin:center;animation:pbspark 3s ease-in-out infinite}
+@keyframes pbspark{0%,70%,100%{opacity:0;transform:scale(.4)}80%{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.mascot .m-oct,.mascot .oct,.pb-spark{animation:none}.pb-glint{display:none}}
+.obstep{display:grid;gap:12px;margin:14px 0 10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:14px 16px}
+.obsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.obsteps{grid-template-columns:1fr 1fr}}@media (max-width:520px){.obsteps{grid-template-columns:1fr}}
+.obs button{width:100%;height:100%;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px 10px;align-items:start;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;transition:border-color .15s,transform .12s ease-out}
+.obs button:hover{border-color:var(--accent)}.obs button:active{transform:scale(.98)}
+.obn{grid-row:1 / span 2;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;border:2px solid var(--ink);background:var(--panel)}
+.obs{display:grid;gap:4px}.obedit{justify-self:start;font-size:12px;margin-left:12px}.obt{display:grid;gap:2px;min-width:0}.obt .obmin{color:var(--accent);font-weight:600}.obt b{font-size:14px}.obt small{color:var(--muted);font-size:12px;line-height:1.4}
+.obst{grid-column:2;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.obs.next button{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}.obs.next .obn{background:var(--accent);border-color:var(--accent);color:#fff}.obs.next .obst{color:var(--accent)}
+.obs.done .obn{background:var(--ok);border-color:var(--ok);color:#fff}.obs.done .obst{color:var(--ok)}
+.obsecs{display:flex;flex-wrap:wrap;gap:6px}.obsec{font:inherit;font-size:12.5px;border:1px dashed var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:3px 10px;cursor:pointer}.obsec.ok{border-style:solid;border-color:var(--ok);color:var(--ok)}
+.sbtn.sd-mark{border-style:solid}
+.obtop{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.obtop .mascot{flex:1 1 420px;min-width:0}.obdone{flex:0 0 auto}
+.obfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.obstep.compact{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 14px}.obk{font-weight:700;font-size:13px}
+.obgo{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer}.obgo .obn{width:24px;height:24px;font-size:13px;border:0;background:#fff;color:var(--accent);grid-row:auto}
+.obnum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;margin-right:8px;vertical-align:2px}
+.obq .qt{font-size:17px;line-height:1.35}
+.qopts{display:flex;flex-wrap:wrap;gap:8px}.qopts.detailed{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.qopt{display:grid;gap:2px;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer}
+.qopt b{font-size:14px;font-weight:600}.qopt span{font-size:12px;color:var(--muted);line-height:1.4}
+.qopt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}.qopt[aria-pressed="true"] b::before{content:"\2713  ";color:var(--accent)}
+.qrows{display:grid;gap:8px}.qrow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.qcell{display:grid;gap:3px;flex:1 1 140px;min-width:0;font-size:11.5px;font-weight:600;color:var(--muted)}
+.qcell input,.qcell select{font:inherit;font-size:14px;font-weight:400;color:var(--ink);padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-width:0}
+.qcell input.ro{border-color:transparent;background:transparent;font-weight:600;padding-left:0}
+textarea.qtext{font:inherit;resize:vertical;min-height:84px}
+.qwhy{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted);border-left:3px solid var(--accent);padding:2px 0 2px 10px}
+.obsum summary{cursor:pointer;font-weight:600}.obsum ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:13px}.obsum li span{color:var(--muted)}
+.obpre{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:34vh;overflow:auto}
+.hero-mini{display:grid;gap:10px;margin:14px 0 8px;max-width:760px}
+.hm-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-left:30px}
+.hm-pick{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.hm-pick select{font:inherit;font-weight:600;padding:6px 10px;border:1.5px solid var(--ink);border-radius:10px;background:var(--panel);color:var(--ink)}
+.mascot.m-intro .bubble{max-width:62ch}
+.m-hype button.m-oct{background:none;border:0;padding:0;cursor:pointer}.hype-next{font-size:12px;margin-left:4px;white-space:nowrap}
+.obguide{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.mascot.m-intro .m-oct{width:32px;height:53px}
+.hero-setup{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:clamp(18px,3vw,34px);margin:14px 0 6px}
+@media (max-width:860px){.hero-setup{grid-template-columns:1fr}}
+.hero-setup .hs-q{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:17px;color:var(--muted);margin:0 0 10px}
+.hero-setup h2{font-size:clamp(30px,4.4vw,48px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.hero-setup p{margin:0;font-size:16px;line-height:1.6;max-width:56ch}
+.hero-setup .hs-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.hs-fig{display:grid;gap:10px;justify-items:center}
+.hs-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:end;width:100%}
+.hs-col{display:grid;justify-items:center;gap:8px;text-align:center}
+.hs-col b{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.hs-dots{display:grid;gap:5px;justify-content:center}
+.hs-dots.n1,.hs-dots.n2{grid-template-columns:repeat(2,12px)}.hs-dots.n1{grid-template-columns:12px}
+.hs-dots.n6{grid-template-columns:repeat(3,12px)}.hs-dots.n12{grid-template-columns:repeat(4,12px)}
+.hs-dots i{width:12px;height:12px;border-radius:50%;background:var(--ink);display:block}
+.hs-bar{display:inline-block;width:56px;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0 34%,#F2C94C 34% 67%,var(--ok) 67%)}
+.hs-brace{width:86%;height:12px;border:2px solid var(--ink);border-top:0}
+.hs-key{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;display:flex;gap:8px;align-items:center;margin:0}
+.hs-key .hs-bar{width:34px}
+.mascot.m-hero{margin-top:6px;align-items:center}
+.mascot.m-hero .m-oct{width:44px;height:73px}
+.inds{text-align:left;margin:0;display:grid;gap:10px;justify-items:start}
+.hs-side{display:grid;gap:14px;align-content:center}
+.inds h3{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.ind-row{display:flex;flex-wrap:wrap;gap:8px}
+.ind{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 6px 18px -12px rgba(0,0,0,.35);transition:transform .12s ease-out,border-color .15s,box-shadow .15s}
+.ind:hover{border-color:var(--accent);box-shadow:0 10px 22px -12px rgba(0,0,0,.4)}.ind:active{transform:scale(.97)}
+.ind .arr{color:var(--accent);font-weight:700}
+.ind.on{border-color:var(--accent);background:var(--accent-soft)}
+.ind-more{margin:0;color:var(--muted);font-size:14px}
+.wizk{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.tabs [data-tab].ss-none::before,.tabs [data-tab].ss-part::before,.tabs [data-tab].ss-done::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box}
+.tabs [data-tab].ss-none::before{border:1.5px dashed var(--accent)}
+.tabs [data-tab].ss-part::before{border:1.5px solid var(--warn);background:linear-gradient(90deg,var(--warn) 50%,transparent 50%)}
+.tabs [data-tab].ss-done::before{background:var(--ok)}
+.tabs [data-tab].ss-skip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box;background:var(--line)}.tabs [data-tab].ss-skip{opacity:.6}
+.tablegend{display:flex;flex-wrap:wrap;gap:14px;margin:6px 0 0}.tablegend .lg::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;box-sizing:border-box}
+.tablegend .ss-done::before{background:var(--ok)}.tablegend .ss-part::before{border:1.5px solid var(--warn);background:linear-gradient(90deg,var(--warn) 50%,transparent 50%)}.tablegend .ss-none::before{border:1.5px dashed var(--accent)}.tablegend .ss-skip::before{background:var(--line)}
+.synclive.live.notset{background:var(--panel)}
+.synclive .su-cov{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;padding:0 12px 8px}
+.synclive .su-cov i{height:20px;border:1px dashed var(--line2);border-radius:5px}
+.synclive .su-body{padding:4px 12px 12px;display:grid;gap:8px;font-size:13px;color:var(--muted);line-height:1.5}
+.synclive .su-body b{color:var(--ink)}
+.linkbar .lk-why{font-size:12px;color:var(--muted)}
+.linkbar .lk-sep{margin-left:10px;padding-left:12px;border-left:1px solid var(--line,#ddd)}
+.tabs [data-tab].recd::after{content:"Next";margin-left:6px;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 6px;vertical-align:1px}
+.pmodal pre,.quiz pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;margin:0;max-height:40vh;overflow:auto}
+.pmodal ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+.pmodal .ben{border-left:3px solid var(--accent);padding:6px 10px;background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:13px}
+.quiz .qprog{height:4px;border-radius:999px;background:var(--line);overflow:hidden}.quiz .qprog i{display:block;height:100%;background:var(--accent);transition:width .25s ease}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:8px}
+.quiz .opt{border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;transition:transform .1s ease-out}
+.quiz .opt:active{transform:scale(.97)}
+.quiz .opt[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.quiz input.qtext{width:100%;font-size:16px}
+.quiz .qnav{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.quiz .plan{display:grid;gap:12px}
+.quiz .plan h4{margin:0 0 4px;font-size:14px}
+.quiz .plan ul,.quiz .plan ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+.lkrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:6px;align-items:center}
+@media (prefers-reduced-motion:reduce){.quiz .qprog i{transition:none}}
+
+/* ---------- Optimized boards engine: the extra pieces Ops HQ and the PM Dashboard need ---------- */
+.m-hype button.m-oct{background:none;border:0;padding:0;cursor:pointer}.hype-next{font-size:12px;margin-left:4px;white-space:nowrap}
+.obguide{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.lnk{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+.obtop{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.obfoot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.obn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);font-weight:700;font-size:13px}
+.obst{grid-column:2;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:860px){.obsteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.obsteps{grid-template-columns:1fr}}
+.obsecs{display:flex;flex-wrap:wrap;gap:6px}.obsec{font:inherit;font-size:12px;border:1px solid var(--line2);background:var(--panel);border-radius:999px;padding:3px 10px;cursor:pointer}.obsec.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin:6px 0 12px}
+.sec-head h2{margin:0;font-size:20px;letter-spacing:-.01em}
+.sec-head p{margin:2px 0 0;color:var(--muted);font-size:13px;max-width:70ch}
+.su-steps{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r2);background:var(--panel)}
+.tw table td .del{opacity:.5}.tw table td .del:hover{opacity:1}
+.grp{margin:16px 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.frm{display:grid;gap:10px}.frm label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.frm input,.frm select,.frm textarea{font:inherit;font-weight:400;font-size:14px;padding:7px 9px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink)}
+.frm textarea{min-height:90px;resize:vertical}
+.qbody{display:grid;gap:12px}.qbody h3{margin:0;font-size:19px}.qbody>p{margin:0;color:var(--muted);font-size:14px}
+.qnav{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.qprog{height:6px;border-radius:999px;background:var(--line);overflow:hidden}.qprog i{display:block;height:100%;background:var(--accent)}
+.prompt{white-space:pre-wrap;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;line-height:1.5;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:260px;overflow:auto}
+.pick{display:grid;gap:8px}.pick label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;background:var(--bg)}
+.pick label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.pick label b{display:block;font-size:14px}.pick label span{font-size:12px;color:var(--muted);line-height:1.4}
+.feed{display:grid;gap:8px}.fd{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.fd .dot{width:10px;height:10px;border-radius:50%;margin-top:5px;background:var(--ok)}.fd.warning .dot{background:var(--warn)}.fd.error .dot{background:var(--bad)}
+.fd small{color:var(--muted)}
+.phases{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.phase{font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;background:var(--panel)}
+.statrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:0 0 14px}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:var(--r2);padding:10px 12px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="heroSetup"></div>
+  <header class="top">
+    <div>
+      <span class="eyebrow" id="brandLine"></span>
+      <h1 id="boardName"></h1>
+    </div>
+    <div class="topright"><div class="row"><button class="btn" id="quizBtn" type="button">Your answers</button></div></div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
+  <p class="tablegend small muted" id="tabLegend"><span class="lg ss-done">Set up</span><span class="lg ss-none">Not set up yet</span><span class="lg ss-skip">Not in your plan</span></p>
+  <main id="root"></main>
+  <footer class="foot">Made by Ada from <a href="https://www.theoptimized.ceo" target="_blank" rel="noopener">theoptimized.ceo</a></footer>
+</div>
+<div class="scrim" id="scrim" hidden><div class="modal" role="dialog" aria-modal="true" id="modal"></div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script>
+var INDUSTRIES=[
+ ["agency","Agencies","M4 10h3l7-4v12l-7-4H4zM7 14l1 5"],
+ ["coach","Coaches","M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM5 21c0-4 3-6 7-6s7 2 7 6"],
+ ["contractor","Contractors & builders","M3 20h18M5 20v-6a7 7 0 0 1 14 0v6M12 7V4"],
+ ["creator","Creators","M4 6h11v12H4zM15 10l5-3v10l-5-3"],
+ ["services","Professional services","M4 8h16v11H4zM9 8V5h6v3"],
+ ["wellness","Health & wellness","M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"],
+ ["realestate","Real estate","M4 11 12 4l8 7v9H4zM10 20v-5h4v5"],
+ ["ecommerce","eCommerce","M3 4h2l2 11h11l2-8H6M9 20a1 1 0 1 0 0-.1M17 20a1 1 0 1 0 0-.1"],
+ ["nonprofit","Non-profits","M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10M15 14h6M18 11v6"],
+ ["podcast","Podcasters","M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4"],
+ ["education","Course creators","M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"]];
+var OCT='<svg class="oct" viewBox="0 0 40 80" aria-hidden="true"><defs><linearGradient id="pbUL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FB4FF"/><stop offset="1" stop-color="#2A57CF"/></linearGradient><linearGradient id="pbUM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E97F5"/><stop offset="1" stop-color="#1C3FA8"/></linearGradient><linearGradient id="pbUR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26489F"/><stop offset="1" stop-color="#0E2470"/></linearGradient><linearGradient id="pbLL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A4CB8"/><stop offset="1" stop-color="#081A5C"/></linearGradient><linearGradient id="pbLM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A3A9A"/><stop offset="1" stop-color="#061247"/></linearGradient><linearGradient id="pbLR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1F66"/><stop offset="1" stop-color="#030A30"/></linearGradient><radialGradient id="pbCore" cx=".42" cy=".4" r=".5"><stop offset="0" stop-color="#E6F0FF" stop-opacity=".32"/><stop offset="1" stop-color="#E6F0FF" stop-opacity="0"/></radialGradient><linearGradient id="pbGl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="pbClip"><path d="M20 1 36 32 20 79 4 32Z"/></clipPath></defs><g fill-opacity=".9" stroke="#C7DCFF" stroke-opacity=".55" stroke-width=".5" stroke-linejoin="round"><path d="M20 1 4 32 13 34.5Z" fill="url(#pbUL)"/><path d="M20 1 13 34.5 27 34.5Z" fill="url(#pbUM)"/><path d="M20 1 27 34.5 36 32Z" fill="url(#pbUR)"/><path d="M4 32 13 34.5 20 79Z" fill="url(#pbLL)"/><path d="M13 34.5 27 34.5 20 79Z" fill="url(#pbLM)"/><path d="M27 34.5 36 32 20 79Z" fill="url(#pbLR)"/></g><path d="M20 1 36 32 20 79 4 32Z" fill="url(#pbCore)"/><path d="M19.3 4.5 7.2 30.4 10.6 31.8Z" fill="#fff" opacity=".55"/><path d="M14.6 36.4 20 72 17.2 36.6Z" fill="#9FC0FF" opacity=".35"/><g clip-path="url(#pbClip)" class="pb-glint"><rect x="-14" y="-4" width="10" height="90" fill="url(#pbGl)" transform="skewX(-18)"><animate attributeName="x" values="-14;-14;50" keyTimes="0;.6;1" dur="4.5s" repeatCount="indefinite"/></rect></g><path d="M20 1 36 32 20 79 4 32Z" fill="none" stroke="#DCEAFF" stroke-opacity=".8" stroke-width=".7" stroke-linejoin="round"/><path class="pb-spark" d="M12 10l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7Z" fill="#fff"/></svg>';
+window.BOARD={
+ id:"ohq",title:"The Optimized Operations HQ",brandSuffix:"Operations",secMins:10,
+ hype:["Most ops dashboards are one more thing you update by hand. This one lives inside Claude, so your scheduled agents keep it current from the tools your business already runs on.",
+  "Your SOPs, team hours, client hours, renewals and meeting actions sit on one page, so you can see what’s slipping without opening five tools.",
+  "Every agent reports to Syncs after each run. If one fails, it shows up here the same day, before a client’s hours or a renewal slips past you.",
+  "Want a new column, a different view or one section gone? Ask Claude and it changes this board for you, only the change you asked for, and it shows you the list before it touches anything.",
+  "Your docs, sheets and time tracker stay where they are. Claude reads them and copies what matters onto this page. It never sends, edits or deletes anything for you.",
+  "Setup is four steps and takes under 2 hours. Your answers in step 1 get reused in every later step, so it gets faster as you go."],
+ quizHello:"Four quick questions. Every prompt on this board reuses your answers, so you never type your business details twice.",
+ step2Guide:"Step 2 connects the tools your business already runs on. Claude only reads them. It never sends, edits or deletes anything.",
+ steps:[[1,"About your business","Name, industry, team and what eats your week",8],[2,"Connect your tools","Docs, time tracker, calendar and accounting",15],[3,"Set up your sections","Pick your sections and fill each one from what you already have",0],[4,"Turn on Syncs","Which automations run, when, and what they report",15]],
+ quiz:[
+  {k:"names",t:"First, what should your board be called?",h:"It goes at the top of the page. Leave the first box empty to keep The Optimized Operations HQ.",type:"text",f:[["board","Board name","The Optimized Operations HQ"],["biz","Business name",""],["tz","Time zone","e.g. Toronto (Eastern)"]]},
+  {k:"industry",t:"What kind of business is this for?",h:"Pick the closest. Your sections and every prompt will fit it.",multi:1,o:INDUSTRIES.map(function(x){return [x[0],x[1]]}).concat([["other","Something else"]])},
+  {k:"team",t:"Who does the work?",multi:1,o:[["Just me","Just me"],["Me and 1 or 2 contractors","Me and 1 or 2 contractors"],["A team of 3 to 10","A team of 3 to 10"],["More than 10 people","More than 10 people"]]},
+  {k:"pains",t:"What eats your week right now?",h:"Pick up to three. These become your first sections.",multi:3,o:[["sops","Answering the same how-do-I questions"],["clients","Not knowing which clients are over their hours"],["team","Not knowing who has room for more work"],["rhythm","Recurring admin slipping"],["tools","Paying for tools nobody uses"],["kpis","Not seeing the numbers until month-end"],["actions","Meeting actions getting lost"]]}],
+ aboutExtra:function(a){return []},
+ recommend:function(a){var p=(a.pains||[]).slice(),IND={agency:["clients"],services:["clients"],contractor:["clients","rhythm"],ecommerce:["kpis","tools"],coach:["clients"],education:["kpis"],nonprofit:["rhythm"]};
+  (IND[a.industry]||[]).forEach(function(k){if(p.indexOf(k)<0&&p.length<4)p.push(k)});if(!p.length)p=["sops","rhythm","actions"];if(a.team==="Just me")p=p.filter(function(k){return k!=="team"});return p},
+ tools:[["Google Drive or Docs","Where SOPs and meeting notes often live"],["Notion","SOPs, wikis and meeting notes"],["Toggl, Harvest, Clockify or Timing","Hours per client"],["Google Calendar","Meetings and time blocks"],["Slack","Where the team asks questions"],["QuickBooks, Xero or Wave","What your tools cost and when they renew"],["Google Sheets","Anything you already track in a sheet"]],
+ sections:{
+  sops:{name:"SOPs",group0:"Run the business",col:"sops",group:"area",empty:"No SOPs on the board yet",
+   why:"Every process you’ve written down, with who owns it and when it was last checked, so your team finds the right one without asking you.",
+   need:"<b>Where your SOPs live now</b>: Google Docs, Notion or a folder. Nothing gets moved.",
+   steps:["Copy the prompt and paste in the link to your SOP folder or page.","Claude lists the titles and links here. Your docs stay where they are.","Give each SOP an owner, then mark the section done."],
+   prompt:function(a){return "My SOPs live here: [paste the folder or page link]\n\nRead the list of SOP titles there (titles and links only, not the full text) and add one entry per SOP. Leave owner and last reviewed empty if the doc doesn't say."},
+   fields:[["title","SOP"],["area","Area","Admin, Clients, Finance, Marketing or Team","select",["Admin","Clients","Finance","Marketing","Team","Other"]],["owner","Owner"],["link","Link","the doc's URL","url"],["reviewed","Last reviewed","YYYY-MM-DD","date"]]},
+  rhythm:{name:"Operating rhythm",group0:"Run the business",col:"rhythm",group:"every",empty:"No recurring admin listed yet",
+   why:"The recurring admin that keeps the business running, like invoicing, payroll and month-end, so it happens on time without living in your head.",
+   need:"A list of what repeats. A rough one from memory is fine.",
+   steps:["Write down what repeats: daily, weekly, monthly, quarterly.","Add each one with its owner and next due date, or paste your list into the prompt.","Mark the section done once the month ahead is covered."],
+   prompt:function(a){return "Here's the recurring admin in my business:\n[list it, or paste a doc link]\n\nAdd one entry per recurring task. Use only the tasks I listed."},
+   fields:[["task","Task"],["every","How often","Daily, Weekly, Monthly or Quarterly","select",["Daily","Weekly","Monthly","Quarterly"]],["owner","Owner"],["next","Next due","YYYY-MM-DD","date"],["status","Status","To do or Done","select",["To do","Done"]]]},
+  actions:{name:"Meeting actions",group0:"Run the business",col:"actions",group:"status",empty:"No meeting actions yet",
+   why:"Every action item from your meetings, with an owner and a due date, so nothing agreed on a call gets lost.",
+   need:"<b>Where your meeting notes live</b>: Google Docs, Notion or a notetaker.",
+   steps:["Copy the prompt and point Claude at last week’s meeting notes.","Check the owners and dates it copied in.","Turn on the daily copy in step 4 so new actions arrive by themselves."],
+   prompt:function(a){return "My meeting notes from the last 2 weeks are here: [paste the link or say which notetaker]\n\nCopy each action item that has an owner. Use the wording from the notes as written. Set status to \"Open\"."},
+   fields:[["action","Action"],["owner","Owner"],["due","Due","YYYY-MM-DD","date"],["meeting","Meeting"],["status","Status","Open or Done","select",["Open","Done"]]]},
+  team:{name:"Team and capacity",group0:"People and clients",col:"team",empty:"Nobody on the team list yet",
+   why:"Who works with you, how many hours each person has and how many are booked this week, so you know who has room before you hand out work.",
+   need:"Each person’s weekly hours. Their calendar or time tracker fills in what’s booked.",
+   steps:["Add each person with the hours they work a week.","Fill in this week’s booked hours, or let the capacity check in step 4 compare them every Monday.","Mark the section done."],
+   prompt:function(a){return "Here's my team and the hours each person works a week:\n[name, role, hours a week]\n\nAdd one entry per person. Leave booked hours empty."},
+   fields:[["name","Name"],["role","Role"],["hours","Hours a week","a number","number"],["booked","Booked this week","a number","number"],["notes","Notes"]],
+   stats:function(R){var h=0,b=0;R.forEach(function(r){h+=+r.hours||0;b+=+r.booked||0});return [[h+" h","available a week"],[b+" h","booked this week"],[(h-b)+" h","room left"]]}},
+  clients:{name:"Client hours",group0:"People and clients",col:"client_hours",empty:"No client hours yet",
+   why:"Hours used against each client’s package this month, so you see who’s over before the invoice goes out.",
+   need:"<b>A time tracker</b> (Toggl, Harvest, Clockify or Timing) or a sheet where hours get logged.",
+   steps:["Add each client and the hours in their package.","Copy the prompt so Claude pulls this month’s hours from your tracker.","Turn on the daily client hours sync in step 4."],
+   prompt:function(a){return "My hours are tracked in [Toggl / Harvest / Clockify / Timing / my sheet: paste the link].\n\nFor each client, add this month's hours used. I'll give you each client's package hours: [client: hours]. Use only hours that are in the tracker."},
+   fields:[["client","Client"],["plan","Package hours","a number","number"],["used","Used this month","a number","number"],["month","Month","YYYY-MM"],["source","From","Toggl, Harvest, Timing or a sheet"]],
+   stats:function(R){var o=R.filter(function(r){return +r.used>+r.plan&&+r.plan>0}).length;return [[String(R.length),"clients tracked"],[String(o),"over their hours"]]}},
+  tools:{name:"Tools and renewals",group0:"Money and numbers",col:"tools",empty:"No tools listed yet",
+   why:"Every tool you pay for, what it costs and when it renews, so you can cancel the ones nobody uses before they charge again.",
+   need:"Your card or accounting statements, or a list from memory.",
+   steps:["List the tools you pay for, with the monthly cost.","Add renewal dates for the yearly ones first: those are the big charges.","Turn on the renewal check in step 4."],
+   prompt:function(a){return "Here are the tools my business pays for:\n[paste the list, or point me at my QuickBooks / Xero / Wave]\n\nAdd one entry per tool with the cost and renewal date shown there. Leave a field empty if it isn't shown."},
+   fields:[["tool","Tool"],["cost","Cost a month"],["renews","Renews on","YYYY-MM-DD","date"],["owner","Owner"],["used","Still used?","Yes, Not sure or No","select",["Yes","Not sure","No"]]],
+   sort:function(a,b){return String(a.renews||"9").localeCompare(String(b.renews||"9"))}},
+  kpis:{name:"KPIs",group0:"Money and numbers",col:"kpis",group:"metric",empty:"No numbers on the board yet",
+   why:"The few numbers you run the business on, week by week, so you see a dip while there’s still time to act.",
+   need:"Three to five numbers you already check, and where each one comes from.",
+   steps:["Pick three to five numbers. Revenue, hours billed and new leads are common.","Set a weekly target for each.","Add this week’s actual, or ask Claude to pull it from the source."],
+   prompt:function(a){return "These are the numbers I run my business on, with where each comes from:\n[metric: source]\n\nAdd this week's actual for each one, read from its source. If you can't read a number, leave it empty and tell me."},
+   fields:[["metric","Metric"],["target","Target"],["actual","Actual"],["week","Week of","YYYY-MM-DD","date"],["source","Source"]]}},
+ tips:{sops:"Start with the five processes people ask you about most. Those are the questions that interrupt you.",
+  rhythm:"Put the monthly ones in first. They’re the easiest to forget because they come round so rarely.",
+  actions:"An action without an owner rarely gets done. Add a name to every one.",
+  team:"Count hours someone can actually work, after their meetings.",
+  clients:"Check this before you send an invoice, so an overage gets talked about first.",
+  tools:"Sort by renewal date and look at the next 30 days first.",
+  kpis:"Keep it to five. More numbers than that and nobody looks at any of them."},
+ autos:[
+  {k:"actions",name:"Meeting action items",blurb:"Copies action items from your meeting notes.",when:"every weekday at 5pm",does:"reads today's meeting notes in [Google Docs / Notion / my notetaker] and copies each action item that has an owner",where:"\"actions\" collection (action, owner, due, meeting, status \"Open\"). Copy the wording from the notes as written"},
+  {k:"clienthours",name:"Client hours sync",blurb:"Copies this month’s hours per client from your time tracker.",when:"every weekday at 6pm",does:"reads this month's tracked hours per client from [Toggl / Harvest / Clockify / Timing / my sheet] and updates each client's hours used",where:"\"client_hours\" collection (client, plan, used, month, source). Update the existing entry for a client and month instead of adding a second one"},
+  {k:"capacity",name:"Capacity check",blurb:"Compares hours booked with hours available for each person.",when:"every Monday at 8am",does:"reads the dashboard's \"team\" collection and, for each person, compares hours booked this week with the hours they work",where:"\"sync_feed\" collection only: one report listing anyone booked over their hours. It changes nothing else"},
+  {k:"renewals",name:"Renewal check",blurb:"Lists tools that renew in the next 14 days.",when:"every Monday at 8am",does:"reads the dashboard's \"tools\" collection and lists every tool that renews in the next 14 days",where:"\"sync_feed\" collection only: the list goes in the report's detail. It changes nothing else"},
+  {k:"sopreview",name:"SOP review reminder",blurb:"Lists SOPs nobody has reviewed in 90 days.",when:"on the 1st of every month at 9am",does:"reads the dashboard's \"sops\" collection and lists every SOP whose last reviewed date is more than 90 days ago or empty",where:"\"sync_feed\" collection only: the list goes in the report's detail. It changes nothing else"}]
+};
+
+</script>
+<script>
+(function(){"use strict";
+var C=window.BOARD,K=C.id+".";
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function put(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true},2400)}
+function copy(text){try{navigator.clipboard.writeText(text).then(function(){toast("Copied. Paste it into Claude.")},function(){sel()})}catch(e){sel()}
+  function sel(){var p=document.querySelector(".prompt");if(p){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);toast("Press Cmd+C to copy")}}}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function when(iso){var d=new Date(iso);if(isNaN(d))return esc(iso||"");var m=Math.round((Date.now()-d)/6e4);if(m<60)return m<1?"just now":m+" min ago";var h=Math.round(m/60);if(h<24)return h+"h ago";return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+
+/* ---------- data: the artifact database when there is one, this browser otherwise ---------- */
+var DB=null,DATA={},COLS=[];Object.keys(C.sections).forEach(function(k){if(COLS.indexOf(C.sections[k].col)<0)COLS.push(C.sections[k].col)});COLS.push("sync_feed");
+function rows(col){var m=DATA[col]||{};return Object.keys(m).map(function(id){return Object.assign({id:id},m[id])})}
+function addRow(col,o){o.created=new Date().toISOString();if(DB)return DB.collection(col).add(o).catch(function(){toast("Couldn't save. Try again.")});
+  var m=DATA[col]=DATA[col]||{};m["r"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)]=o;put("col."+col,m);render()}
+function delRow(col,id){if(DB)return DB.doc(col+"/"+id).delete().catch(function(){toast("Couldn't delete.")});delete DATA[col][id];put("col."+col,DATA[col]);render()}
+async function boot(){try{DB=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){DB=null}
+  COLS.forEach(function(c){if(DB){try{DB.collection(c).onSnapshot(function(s){var o={};s.docs.forEach(function(d){o[d.id]=d.data()});DATA[c]=o;render()},function(){})}catch(e){}}else DATA[c]=get("col."+c,{})});
+  render()}
+
+/* ---------- setup state ---------- */
+var ST=get("setup",{a:{},steps:{},secs:{},autos:[],off:false,hid:false});
+function save(){put("setup",ST);render()}
+function A(){return ST.a||{}}
+function boardTitle(){return (A().board||"").trim()||C.title}
+function strictP(p){return p+"\n\n---\nRules (follow every one, every time):\n"+
+ "1. Do exactly what this message asks and nothing else. No extra sections, features, buttons, wording or ideas I didn't ask for.\n"+
+ "2. Don't change "+C.title+"'s design. Keep the layout, fonts, colours, spacing, labels and section names exactly as they are. Several people use this board, so it has to look and work the same for all of us.\n"+
+ "3. Use only the collection names, field names and formats written in this message. Don't rename, add or remove any.\n"+
+ "4. Don't make anything up: no invented names, numbers, dates, links or results. If you suggest something (like a date), label it as a suggestion and wait for my yes. If anything is missing or unclear, stop and ask me.\n"+
+ "5. Before you change anything, show me the exact list of changes. Change nothing until I say yes.\n"+
+ "6. If this sets up a scheduled task, copy these rules into the task's own instructions, so every run follows them too.\n"+
+ "7. When you finish, list exactly what you changed, so I can check it against this message."}
+var LINK="[the link to this board]";
+function aboutLine(){var a=A(),b=[];if(a.biz)b.push("My business: "+a.biz+(a.industry?" ("+indName(a.industry).toLowerCase()+")":"")+".");else if(a.industry)b.push("My business: "+indName(a.industry).toLowerCase()+".");
+  if(a.team)b.push("Who does the work: "+a.team.charAt(0).toLowerCase()+a.team.slice(1)+".");if(a.tz)b.push("Time zone: "+a.tz+".");(C.aboutExtra?C.aboutExtra(a):[]).forEach(function(x){b.push(x)});return b.length?b.join(" ")+"\n\n":""}
+var FEED="At the end of every run, add one report to the \"sync_feed\" collection: at (the time), job, by (this task's name), status (ok, warning or error), summary (one plain line), detail. That's how "+C.title+" shows the run worked.";
+function intro(){return "I use "+C.title+", a dashboard published as a Claude artifact: "+LINK+"\n\n"+aboutLine()}
+function secPrompt(k){var s=C.sections[k];return strictP(intro()+s.prompt(A())+"\n\nPut each one in the dashboard's \""+s.col+"\" collection with these fields: "+s.fields.map(function(f){return f[0]+(f[2]?" ("+f[2]+")":"")}).join(", ")+".")}
+function autoPrompt(x){return strictP(intro()+"Set up a scheduled task in Claude that "+x.does+" "+x.when+".\n\nIt writes into the dashboard's "+x.where+".\n\n"+FEED+"\n\nI've never set up a scheduled task before. Walk me through it one step at a time and wait for me to say \"done\" after each step.")}
+function indName(k){var x=INDUSTRIES.filter(function(i){return i[0]===k})[0];return x?x[1]:k==="other"?"Something else":""}
+
+/* ---------- which sections this person uses ---------- */
+var KEYS=Object.keys(C.sections);
+function picked(){var p=ST.pick;if(p&&p.length)return p;return recommended()}
+function recommended(){return C.recommend?C.recommend(A()).filter(function(k){return KEYS.indexOf(k)>=0}):KEYS}
+function secDone(k){return !!ST.secs[k]||rows(C.sections[k].col).length>0&&!!ST.secs[k]}
+function stepDone(n){if(n===3)return !!ST.steps[3]&&picked().every(function(k){return ST.secs[k]});return !!ST.steps[n]}
+function nextStep(){for(var i=1;i<=4;i++)if(!stepDone(i))return i;return 0}
+function mins(n){return n===3?picked().length*(C.secMins||8):C.steps[n-1][3]}
+function left(){var t=0;for(var i=1;i<=4;i++)if(!stepDone(i))t+=mins(i);return t}
+function fmtMin(m){return m>=60?Math.floor(m/60)+" h "+(m%60?m%60+" min":""):m+" min"}
+
+/* ---------- the plumbob ---------- */
+var hypeI=0;
+function hypeHTML(){var H=C.hype;return '<div class="mascot m-sm m-intro m-hype"><button type="button" class="m-oct" data-hype aria-label="Next reason">'+OCT+'</button><div class="bubble" aria-live="polite"><b>Why this board is different · '+(hypeI+1)+" of "+H.length+"</b>"+esc(H[hypeI])+' <button type="button" class="lnk hype-next" data-hype>Next</button></div></div>'}
+function mascot(t,cls){return '<div class="mascot'+(cls?" "+cls:"")+'"><span class="m-oct">'+OCT+'</span><div class="bubble">'+esc(t)+"</div></div>"}
+
+/* ---------- the four numbered steps ---------- */
+function guide(nx){return nx===1?(C.step1Guide||"Step 1 is about your business. Every later step and every prompt reuses these answers."):nx===2?C.step2Guide:nx===3?"Step 3: pick the sections you'll use, then set each one up. Mark a section done when it's filled.":nx===4?"Last step: choose which automations run and when. Each one reports to Syncs after every run.":"All four steps are done."}
+function stepper(){if(ST.off)return "";var nx=nextStep(),dn=[1,2,3,4].filter(stepDone).length,P=picked(),sm=P.filter(function(k){return ST.secs[k]}).length,lf=left();
+  if(ST.hid)return '<section class="obstep compact" aria-label="Setup"><span class="obk">Setup: '+dn+" of 4 steps, "+sm+" of "+P.length+' sections</span>'+(nx?'<button type="button" class="btn" data-obstep="'+nx+'">Step '+nx+": "+esc(C.steps[nx-1][1])+"</button>":"")+'<button type="button" class="lnk" data-show>Show all steps</button><button type="button" class="lnk" data-finish style="margin-left:auto">I’m done with setup. Hide all setup markers</button></section>';
+  return '<section class="obstep" aria-label="Set up your board"><div class="obtop">'+(nx?hypeHTML():mascot("Every step is done. Press the button on the right and the setup markers disappear.","m-sm m-intro"))+'<button type="button" class="sbtn solid obdone" data-finish><span class="tag">Done</span>I’m done with setup. Hide all setup markers</button></div>'+
+  '<ol class="obsteps">'+C.steps.map(function(s){var n=s[0],d=stepDone(n),cur=n===nx;return '<li class="obs '+(d?"done":cur?"next":"todo")+'"><button type="button" data-obstep="'+n+'" aria-current="'+(cur?"step":"false")+'"><span class="obn">'+(d?"✓":n)+'</span><span class="obt"><b>'+esc(s[1])+"</b><small>"+esc(s[2])+'</small><small class="obmin">About '+fmtMin(mins(n))+'</small></span><span class="obst">'+(d?"Done · change":cur?"Start":"Step "+n)+"</span></button></li>"}).join("")+"</ol>"+
+  (nx?'<p class="obguide">'+esc(guide(nx))+"</p>":"")+
+  '<div class="obfoot"><span class="small muted">'+dn+" of 4 steps done · "+sm+" of "+P.length+" sections marked done"+(nx?" · about "+fmtMin(lf)+" left":"")+(lf>120?" (over the 2-hour limit: pick fewer sections in step 3)":"")+'</span><button type="button" class="lnk" data-hide>Hide</button></div>'+
+  (ST.steps[3]&&P.some(function(k){return !ST.secs[k]})?'<div class="obsecs">'+P.map(function(k){var m=ST.secs[k];return '<button type="button" class="obsec'+(m?" ok":"")+'" data-goto="'+k+'">'+(m?"✓ ":"○ ")+esc(C.sections[k].name)+"</button>"}).join("")+"</div>":"")+"</section>"}
+
+/* ---------- modal + quiz ---------- */
+function openModal(h){$("modal").innerHTML=h;$("scrim").hidden=false;var f=$("modal").querySelector("input,select,textarea,button");if(f)f.focus()}
+function closeModal(){$("scrim").hidden=true;$("modal").innerHTML=""}
+$("scrim").addEventListener("click",function(e){if(e.target===$("scrim")||e.target.closest("[data-close]"))closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("scrim").hidden)closeModal()});
+function head(t){return '<div class="mhead"><b>'+esc(t)+'</b><button type="button" class="btn" data-close aria-label="Close">×</button></div>'}
+
+function quiz(){var Q=C.quiz,a=Object.assign({},A()),i=0;
+  function show(){var q=Q[i],v=a[q.k],body="";
+    if(q.type==="text")body='<div class="frm">'+q.f.map(function(f){return '<label>'+esc(f[1])+'<input data-f="'+f[0]+'" value="'+esc(a[f[0]]||"")+'" placeholder="'+esc(f[2]||"")+'"></label>'}).join("")+"</div>";
+    else body='<div class="qopts detailed">'+q.o.map(function(o){var on=q.multi===1?v===o[0]:(v||[]).indexOf(o[0])>=0;return '<button type="button" class="qopt" data-o="'+esc(o[0])+'" aria-pressed="'+on+'"><b>'+esc(o[1])+"</b>"+(o[2]?"<span>"+esc(o[2])+"</span>":"")+"</button>"}).join("")+"</div>";
+    openModal(head("Step 1 · "+C.steps[0][1])+'<div class="qprog" aria-hidden="true"><i style="width:'+Math.round((i+1)/Q.length*100)+'%"></i></div><div class="qbody">'+(i===0?mascot(C.quizHello,"m-sm"):"")+"<h3>"+esc(q.t)+"</h3>"+(q.h?"<p>"+esc(q.h)+"</p>":"")+body+
+      '<div class="qnav"><button type="button" class="btn" data-qb'+(i?"":" disabled")+'>Back</button><button type="button" class="btn primary" data-qn>'+(i===Q.length-1?"Save my answers":"Next")+"</button></div></div>");
+    var m=$("modal");
+    m.querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){var o=b.dataset.o;if(q.multi===1){a[q.k]=o}else{var L=(a[q.k]||[]).slice(),j=L.indexOf(o);if(j>=0)L.splice(j,1);else if(L.length<q.multi)L.push(o);a[q.k]=L}show()}});
+    function grab(){m.querySelectorAll("[data-f]").forEach(function(x){a[x.dataset.f]=x.value.trim()})}
+    m.querySelector("[data-qb]").onclick=function(){grab();if(i>0){i--;show()}};
+    m.querySelector("[data-qn]").onclick=function(){grab();if(i<Q.length-1){i++;show()}else{ST.a=a;ST.steps[1]=true;ST.pick=null;save();closeModal();toast("Saved. Step 2 is next.")}}}
+  show()}
+
+function step2(){var a=A(),cur=ST.tools||[];
+  openModal(head("Step 2 · "+C.steps[1][1])+'<div class="qbody">'+mascot(C.step2Guide,"m-sm")+"<h3>Which of these do you use?</h3><p>Pick all that apply. Claude only reads them.</p>"+
+   '<div class="pick">'+C.tools.map(function(t){return '<label><input type="checkbox" data-t="'+esc(t[0])+'"'+(cur.indexOf(t[0])>=0?" checked":"")+"><span><b>"+esc(t[0])+"</b>"+esc(t[1])+"</span></label>"}).join("")+"</div>"+
+   '<p>Then copy this into Claude. It checks which of your tools are connected and walks you through the rest.</p><div class="prompt" id="p2"></div>'+
+   '<div class="qnav"><button type="button" class="btn" data-cp>Copy the prompt</button><button type="button" class="btn primary" data-ok>They’re connected. Step 2 done</button></div></div>');
+  var m=$("modal");function upd(){var L=[].slice.call(m.querySelectorAll("[data-t]:checked")).map(function(x){return x.dataset.t});ST.tools=L;put("setup",ST);
+    m.querySelector("#p2").textContent=strictP(intro()+"I'm setting up "+C.title+". I use: "+(L.length?L.join(", "):"[pick your tools above]")+".\n\nCheck which of these are already connected to Claude as connectors. For any that aren't, walk me through connecting it, one step at a time, and wait for me to say \"done\" after each step.\n\nClaude only reads these tools for this board. It never posts, sends, assigns or deletes anything in them.")}
+  m.querySelectorAll("[data-t]").forEach(function(x){x.onchange=upd});upd();
+  m.querySelector("[data-cp]").onclick=function(){copy(m.querySelector("#p2").textContent)};
+  m.querySelector("[data-ok]").onclick=function(){ST.steps[2]=true;save();closeModal();toast("Step 3 is next: pick your sections.")}}
+
+function step3(){var P=picked(),R=recommended();
+  openModal(head("Step 3 · "+C.steps[2][1])+'<div class="qbody">'+mascot("I ticked the sections that fit your answers. Each one adds about "+(C.secMins||8)+" minutes, so keep the whole setup under 2 hours.","m-sm")+"<h3>Which sections will you use?</h3>"+
+   '<div class="pick">'+KEYS.map(function(k){var s=C.sections[k];return '<label><input type="checkbox" data-s="'+k+'"'+(P.indexOf(k)>=0?" checked":"")+"><span><b>"+esc(s.name)+(R.indexOf(k)>=0?' <span class="chip acc">Fits your answers</span>':"")+"</b>"+esc(s.why)+"</span></label>"}).join("")+"</div>"+
+   '<div class="qnav"><span></span><button type="button" class="btn primary" data-ok>Save and set up the first one</button></div></div>');
+  var m=$("modal");m.querySelector("[data-ok]").onclick=function(){var L=[].slice.call(m.querySelectorAll("[data-s]:checked")).map(function(x){return x.dataset.s});if(!L.length){toast("Pick at least one section.");return}
+    ST.pick=L;ST.steps[3]=true;save();closeModal();var f=L.filter(function(k){return !ST.secs[k]})[0];if(f)go(f)}}
+
+function step4(){var cur=ST.autos||[];
+  openModal(head("Step 4 · "+C.steps[3][1])+'<div class="qbody">'+mascot("Pick the automations you want. Each one is a scheduled task in Claude, and each one reports to Syncs after it runs.","m-sm")+"<h3>Which automations should run?</h3>"+
+   '<div class="pick">'+C.autos.map(function(x){return '<label><input type="checkbox" data-a="'+x.k+'"'+(cur.indexOf(x.k)>=0?" checked":"")+"><span><b>"+esc(x.name)+"</b>"+esc(x.blurb)+" <i>"+esc(x.when)+"</i></span></label>"}).join("")+"</div>"+
+   '<p>Copy one prompt per automation into Claude. Set them up one at a time.</p><div id="p4"></div>'+
+   '<div class="qnav"><span></span><button type="button" class="btn primary" data-ok>They’re set up. Step 4 done</button></div></div>');
+  var m=$("modal");function upd(){var L=[].slice.call(m.querySelectorAll("[data-a]:checked")).map(function(x){return x.dataset.a});ST.autos=L;put("setup",ST);
+    m.querySelector("#p4").innerHTML=C.autos.filter(function(x){return L.indexOf(x.k)>=0}).map(function(x){return '<div class="row" style="justify-content:space-between;margin:8px 0 4px"><b>'+esc(x.name)+'</b><button type="button" class="btn" data-cpa="'+x.k+'">Copy prompt</button></div><div class="prompt">'+esc(autoPrompt(x))+"</div>"}).join("")||'<p class="small muted">Pick at least one to see its prompt.</p>';
+    m.querySelectorAll("[data-cpa]").forEach(function(b){b.onclick=function(){copy(autoPrompt(C.autos.filter(function(x){return x.k===b.dataset.cpa})[0]))}})}
+  m.querySelectorAll("[data-a]").forEach(function(x){x.onchange=upd});upd();
+  m.querySelector("[data-ok]").onclick=function(){ST.steps[4]=true;save();closeModal();toast(nextStep()?"Saved.":"Setup done. Press Done at the top to hide the markers.")}}
+
+function openStep(n){if(n>1&&!stepDone(1)){toast("Start with step 1. Later steps reuse those answers.");n=1}[quiz,step2,step3,step4][n-1]()}
+
+function addForm(k){var s=C.sections[k];
+  openModal(head("Add to "+s.name)+'<form class="frm" id="af">'+s.fields.map(function(f){var t=f[3]||"text";return '<label>'+esc(f[1])+(t==="select"?'<select name="'+f[0]+'">'+f[4].map(function(o){return "<option>"+esc(o)+"</option>"}).join("")+"</select>":t==="area"?'<textarea name="'+f[0]+'"></textarea>':'<input name="'+f[0]+'" type="'+t+'">')+"</label>"}).join("")+
+   '<div class="qnav"><button type="button" class="btn" data-close>Cancel</button><button type="submit" class="btn primary">Add</button></div></form>');
+  $("af").onsubmit=function(e){e.preventDefault();var o={};new FormData(e.target).forEach(function(v,n){o[n]=String(v).trim()});if(!o[s.fields[0][0]]){toast(s.fields[0][1]+" is needed.");return}addRow(s.col,o);closeModal();toast("Added")}}
+
+/* ---------- sections ---------- */
+var TAB=(location.hash||"").slice(1);
+function go(k){TAB=k;try{history.replaceState(null,"","#"+k)}catch(e){}render();scrollTo({top:$("tabs").offsetTop-10,behavior:"smooth"})}
+function setupCard(k){var s=C.sections[k],m=!!ST.secs[k];
+  return '<div class="setup '+(m?"st-done":"st-none")+'"><div class="su-top"><span class="chip setupchip">'+(m?"Set up":"Not set up yet")+'</span><span class="su-k">'+esc(s.name)+"</span></div><h3>"+esc(s.empty)+"</h3><p>"+esc(s.why)+'</p><p class="su-need">You need: '+s.need+'</p><ol class="su-steps">'+s.steps.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>"+
+   (C.sections[k].extra?C.sections[k].extra(A()):"")+
+   '<div class="su-act"><button type="button" class="sbtn" data-cps="'+k+'"><span class="tag">Set up</span>Copy the prompt for Claude</button><button type="button" class="sbtn" data-add="'+k+'"><span class="tag">Set up</span>+ Add by hand</button><button type="button" class="sbtn'+(m?" done":"")+'" data-mark="'+k+'"><span class="tag">'+(m?"Done":"Set up")+"</span>"+(m?"Marked done":"Mark this section done")+"</button></div></div>"}
+function table(k,R){var s=C.sections[k],cols=s.fields.filter(function(f){return !f[5]});
+  return '<div class="tw"><table><thead><tr>'+cols.map(function(f){return "<th>"+esc(f[1])+"</th>"}).join("")+'<th aria-label="Delete"></th></tr></thead><tbody>'+R.map(function(r){return "<tr>"+cols.map(function(f){var v=r[f[0]];return "<td>"+(/^https?:\/\//.test(v||"")?'<a href="'+esc(v)+'" target="_blank" rel="noopener">Open</a>':esc(v))+"</td>"}).join("")+'<td><button type="button" class="lnk del" data-del="'+k+"|"+esc(r.id)+'" aria-label="Delete row">Delete</button></td></tr>'}).join("")+"</tbody></table></div>"}
+function sectionHTML(k){var s=C.sections[k],R=rows(s.col);if(s.sort)R.sort(s.sort);
+  var h='<div class="sec-head"><div><h2>'+esc(s.name)+"</h2><p>"+esc(s.why)+'</p></div><div class="row"><button type="button" class="btn primary" data-add="'+k+'">+ Add</button></div></div>';
+  if(!ST.off)h+='<div style="margin:0 0 12px">'+mascot(C.tips[k]||"","m-sm")+"</div>";
+  if(s.stats&&R.length)h+='<div class="statrow">'+s.stats(R).map(function(x){return '<div class="stat"><b>'+esc(x[0])+"</b><span>"+esc(x[1])+"</span></div>"}).join("")+"</div>";
+  if(!R.length)return h+(ST.off?'<p class="muted">Nothing here yet.</p>':setupCard(k));
+  if(!ST.off&&!ST.secs[k])h+='<div class="sband st-none" style="margin:0 0 12px"><span class="chip setupchip">Not marked done</span><span class="small">Check what’s here, then mark it done.</span><span class="sb-act"><button type="button" class="sbtn" data-cps="'+k+'"><span class="tag">Set up</span>Copy the prompt</button> <button type="button" class="sbtn" data-mark="'+k+'"><span class="tag">Set up</span>Mark this section done</button></span></div>';
+  if(s.group){var G={};R.forEach(function(r){var g=r[s.group]||"No "+s.group;(G[g]=G[g]||[]).push(r)});return h+Object.keys(G).map(function(g){return '<p class="grp">'+esc(g)+"</p>"+table(k,G[g])}).join("")}
+  return h+table(k,R)}
+function syncHTML(){var R=rows("sync_feed").sort(function(a,b){return String(b.at||"").localeCompare(String(a.at||""))});
+  var h='<div class="sec-head"><div><h2>Syncs</h2><p>Every automation adds a report here after each run: when it ran, whether it worked, and what it did.</p></div></div>'+(ST.off?"":'<div style="margin:0 0 12px">'+mascot("If a run fails, it shows here in red the same day, so nothing quietly stops updating.","m-sm")+"</div>");
+  if(!R.length)return h+'<div class="setup st-none"><div class="su-top"><span class="chip setupchip">Not connected yet</span></div><h3>No automation has reported yet</h3><p>Turn on your automations in step 4. The first report shows up here after the first run.</p><div class="su-act"><button type="button" class="sbtn" data-obstep="4"><span class="tag">Set up</span>Open step 4</button></div></div>';
+  return h+'<div class="feed">'+R.slice(0,60).map(function(r){return '<div class="fd '+esc(r.status||"ok")+'"><span class="dot" aria-hidden="true"></span><div><b>'+esc(r.by||r.job||"Automation")+"</b> "+esc(r.summary||"")+(r.detail?"<br><small>"+esc(r.detail)+"</small>":"")+"</div><small>"+when(r.at)+"</small></div>"}).join("")+"</div>"}
+
+function render(){
+  var bt=boardTitle(),w=bt.split(/\s+/);$("boardName").innerHTML=w.length>1?esc(w.slice(0,-1).join(" "))+" <em>"+esc(w[w.length-1])+"</em>":esc(bt);document.title=bt;
+  $("brandLine").textContent=((A().biz||"").trim()||"Your business")+" · "+C.brandSuffix;
+  var hs=stepper();if($("heroSetup").dataset.h!==hs){$("heroSetup").innerHTML=hs;$("heroSetup").dataset.h=hs}
+  var P=picked(),order=KEYS.filter(function(k){return P.indexOf(k)>=0}).concat(KEYS.filter(function(k){return P.indexOf(k)<0}));
+  if(!TAB||(TAB!=="sync"&&!C.sections[TAB]))TAB=order[0];
+  var lastG=null;$("tabs").innerHTML=order.map(function(k){var s=C.sections[k],g=P.indexOf(k)>=0?s.group0||"":"Not in your plan",sep=g!==lastG&&g?'<span class="tabsep" aria-hidden="true">'+esc(g)+"</span>":"";lastG=g;
+    var cls=ST.off?"":P.indexOf(k)<0?"ss-skip":ST.secs[k]?"ss-done":"ss-none";return sep+'<button type="button" role="tab" data-tab="'+k+'" aria-selected="'+(TAB===k)+'" class="'+cls+'">'+esc(s.name)+(rows(s.col).length?' <span class="cnt">'+rows(s.col).length+"</span>":"")+"</button>"}).join("")+
+    '<span class="tabsep" aria-hidden="true">System</span><button type="button" role="tab" data-tab="sync" aria-selected="'+(TAB==="sync")+'">Syncs</button>';
+  $("tabLegend").hidden=!!ST.off;document.body.classList.toggle("setup-off",!!ST.off);
+  $("root").innerHTML=TAB==="sync"?syncHTML():sectionHTML(TAB)}
+
+document.addEventListener("click",function(e){var t=e.target.closest("button,[data-goto]");if(!t)return;var d=t.dataset;
+  if(d.hype!==undefined){hypeI=(hypeI+1)%C.hype.length;var w=t.closest(".m-hype");if(w)w.outerHTML=hypeHTML();return}
+  if(d.obstep)openStep(+d.obstep);else if(d.tab)go(d.tab);else if(d.goto)go(d.goto);
+  else if(d.add)addForm(d.add);else if(d.cps){var p=secPrompt(d.cps);openModal(head("Prompt for "+C.sections[d.cps].name)+'<div class="qbody"><p>Paste this into Claude. It shows you the list of changes and waits for your yes.</p><div class="prompt">'+esc(p)+'</div><div class="qnav"><span></span><button type="button" class="btn primary" id="cpb">Copy</button></div></div>');$("cpb").onclick=function(){copy(p)}}
+  else if(d.mark){ST.secs[d.mark]=!ST.secs[d.mark];save();if(ST.secs[d.mark]){var nx=picked().filter(function(k){return !ST.secs[k]})[0];toast(nx?"Marked done. Next: "+C.sections[nx].name:"Every section is done.")}}
+  else if(d.del){var x=d.del.split("|");delRow(C.sections[x[0]].col,x[1])}
+  else if(d.finish!==undefined){ST.off=true;save();toast("Setup markers hidden. Bring them back with Your answers.")}
+  else if(d.hide!==undefined){ST.hid=true;save()}else if(d.show!==undefined){ST.hid=false;save()}
+  else if(t.id==="quizBtn"){if(ST.off){ST.off=false;ST.hid=false;save()}quiz()}
+  else if(d.phases!==undefined){var a=A(),pt=C.projectTypes.filter(function(x){return x[0]===a.ptype})[0];if(!pt)return;pt[2].forEach(function(ph,i){addRow("milestones",{milestone:ph,project:a.project||"",phase:String(i+1),due:"",status:"Not started"})});toast("Added "+pt[2].length+" starter phases. Rename or delete any.")}});
+boot();
+})();
+</script>
+</body>
+</html>
