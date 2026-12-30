@@ -26,3 +26,7 @@ Select Sample data to open Tasks first. Twelve fictional tasks include routine a
 
 
 Fresh visits open in fictional Sample data. The octahedron guide’s **Set up my dashboard** starts the real setup quiz. Your own local setup is separate and resumes after returning; sample records are never copied into your setup. Tasks show a recurring cadence chip and next due date, with a recurring/one-time filter.
+
+### Tasks and workload views
+
+Tasks support List and status Board views, priority, dependencies, recurring cadence, owner, due date, time estimate and reminder lead time. Quick attention cards filter the work; click a task to inspect its dependency or related SOP. Edit your own local task; sample tasks remain read-only. Capacity cards compare booked hours against availability; client cards compare used hours against package caps and open weekly recaps. The top-right Sync Feed opens the same canonical Syncs section. Samples do not run agents or send reminders.
