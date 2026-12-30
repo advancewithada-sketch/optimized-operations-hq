@@ -5,7 +5,7 @@ A dashboard template from [The Optimized CEO](https://www.theoptimized.ceo/guide
 ## Start here
 
 1. Select **Code → Download ZIP**, unzip it, and open `dashboard.html` in your browser. It opens in Setup mode. Sample data is fictional, read-only and separate from your own entries. The public/downloaded preview saves your setup locally when storage is available; this is not a finished shared system.
-2. Select **Build this with AI**, copy the starter prompt, then open ChatGPT or Claude and paste it. Follow the built-in four-step setup. Add your business context and tools, configure the sections you actually need, and set up one agent that reports to Syncs.
+2. Select **Build this with AI**, copy the starter prompt, then open ChatGPT, Claude, or another compatible AI assistant and paste it. Follow the built-in four-step setup. Add your business context and tools, configure the sections you actually need, and set up one agent that reports to Syncs.
 3. For a finished shared dashboard, use a Google Sheet you own as the source of truth. Ask your AI to map the columns and explain how the private deployment, authorized Sheets connection and sync verification will work. Only connect the specific sources you approve; the downloadable template has no configured OAuth connection. Confirm real reads/writes with a dummy record before relying on it.
 4. Tell each scheduled agent where the private dashboard/artifact is, which source it is authorized to read, which collection to update and what to report to Syncs. Use the template's copyable prompts and edit their placeholders yourself.
 5. Test one harmless read-only or dummy run first. Check that the actual scheduled runner can write the intended dummy record into the right private section and Syncs and that it survives a reload; if the runner lacks access, keep the workflow read-only until fixed.
@@ -14,6 +14,7 @@ A dashboard template from [The Optimized CEO](https://www.theoptimized.ceo/guide
 
 > Help me create my own Operations HQ from https://github.com/advancewithada-sketch/optimized-operations-hq. Clone or download the template; ask about my brand, team, workflows, tools and KPIs. Use synthetic examples first and my own Google Sheet as the finished system's source of truth. Show me proposed changes and wait for explicit approval before any authorized connection, publication, schedule or action. Never ask for keys in chat or publish private metrics. Test data freshness, isolation, desktop/mobile layout and failure handling before deployment.
 
-This is an empty starter template, not an active integration. Claude/database and scheduling availability depend on your account and environment. Keep client data, credentials and artifacts private. Do not connect more tools or pay for an upgrade just to try the layout.
+This is an empty starter template, not an active integration. Database access, connectors and scheduled-agent availability depend on your chosen AI workspace and account; verify each capability before relying on it. Keep client data, credentials and artifacts private. Do not connect more tools or pay for an upgrade just to try the layout.
 
 Made by Ada, Fractional COO, at [The Optimized CEO](https://www.theoptimized.ceo).
+The rotating black wireframe octahedron offers practical setup guidance in speech bubbles. Use the green **Done** control to hide setup markers and **Show setup** to bring the guides back; hiding them never verifies a connection or changes your data.

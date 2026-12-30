@@ -481,13 +481,32 @@ textarea.qtext{font:inherit;resize:vertical;min-height:84px}
 .sample-disclaimer{margin-bottom:12px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r2);background:var(--accent-soft);font-size:14px}
 @media(max-width:520px){.ai-launch>button{width:100%}.ai-launch .mode-choice{width:100%}.ai-launch .mode-choice button{flex:1}.ai-actions>*{flex:1 1 145px;justify-content:center}#aiBuilderDialog{padding:14px}}
 </style>
+<style id="toc-ai-cta-style">
+/* Distinct AI action: rich satin blue, crisp sparkle mark, accessible focus. */
+button.toc-ai-cta{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 16px!important;border:1px solid #064da9!important;border-radius:999px!important;background:linear-gradient(145deg,#1474db 0%,#075ac2 48%,#174a9e 100%)!important;color:#fff!important;font-weight:680;white-space:nowrap;line-height:1.2;box-shadow:inset 0 1px 0 #ffffff4d,0 4px 12px #074ca42b;cursor:pointer;text-decoration:none!important;transition:box-shadow .18s ease,filter .18s ease,transform .18s ease}
+button.toc-ai-cta:hover{filter:brightness(.98);box-shadow:inset 0 1px 0 #ffffff55,0 6px 15px #074ca442;transform:translateY(-1px)}
+button.toc-ai-cta:active{transform:translateY(0);filter:brightness(.96)}
+button.toc-ai-cta:focus-visible{outline:3px solid #0071e3!important;outline-offset:3px!important}
+button.toc-ai-cta .toc-ai-sparkle{width:18px;height:18px;flex:0 0 18px;display:block;color:#fff;pointer-events:none}
+@media(prefers-reduced-motion:reduce){button.toc-ai-cta{transition:none}button.toc-ai-cta:hover{transform:none}}
+@media(prefers-contrast:more){button.toc-ai-cta{background:#064da9!important;box-shadow:none}}
+</style>
+<style id="toc-guide-consistency">
+.toc-title-mark{width:42px!important;height:42px!important}
+.mascot .m-oct,.mascot.m-sm .m-oct,.mascot.m-intro .m-oct,.mascot.m-hero .m-oct{width:58px!important;min-width:58px!important;height:58px!important;aspect-ratio:1;align-self:center;animation:none!important}
+.mascot .toc-wire-logo{width:100%;height:100%;filter:none!important;animation:none!important}
+.toc-done-cta{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px!important;border:1px solid #176649!important;border-radius:999px!important;color:#fff!important;background:linear-gradient(145deg,#258366,#146044)!important;font-weight:650;box-shadow:inset 0 1px 0 #ffffff36,0 3px 9px #14573a24;text-decoration:none!important}
+.toc-done-cta .tag{background:#fff!important;color:#176649!important}.toc-done-cta:hover{filter:brightness(.97)}.toc-done-cta:focus-visible,.toc-show-setup:focus-visible{outline:3px solid #0071e3;outline-offset:3px}.setup-off #quizBtn:not([hidden]){display:inline-flex!important;color:#176649;background:#f2fbf6;border:1px solid #237255;border-radius:999px}.toc-show-setup{border:1px solid #237255;border-radius:999px;padding:7px 13px;color:#176649;background:#f2fbf6;font-weight:650}
+@media(max-width:640px){.mascot .m-oct,.mascot.m-sm .m-oct,.mascot.m-intro .m-oct,.mascot.m-hero .m-oct{width:42px!important;min-width:42px!important;height:42px!important}.toc-title-mark{width:36px!important;height:36px!important}}
+@media(prefers-reduced-motion:reduce){.toc-done-cta{transition:none!important}.mascot .toc-wire-logo{transform:none!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <section class="ai-launch" aria-label="Template mode">
     <div class="mode-choice" role="group" aria-label="Choose setup or sample data"><button class="btn" id="modeSetup" type="button" aria-pressed="true">Setup</button><button class="btn" id="modeSample" type="button" aria-pressed="false">Sample data</button></div>
     <p id="modeInfo" role="status">Start with setup. This preview saves only in your browser; your finished board should use your own Google Sheet. Samples are never saved.</p>
-    <button class="btn primary" id="aiBuilder" type="button">Build this with AI</button>
+    <button class="btn primary toc-ai-cta" id="aiBuilder" type="button"><svg class="toc-ai-sparkle" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" fill="none"><path d="M10.5 2.5 12.8 8.2 18.5 10.5 12.8 12.8 10.5 18.5 8.2 12.8 2.5 10.5 8.2 8.2Z" fill="currentColor"/><path d="m18.8 13.7 1.1 2.8 2.8 1.1-2.8 1.1-1.1 2.8-1.1-2.8-2.8-1.1 2.8-1.1Z" fill="currentColor" opacity=".85"/></svg><span>Build this with AI</span></button>
   </section>
   <div id="heroSetup"></div>
   <header class="top">
@@ -507,7 +526,7 @@ textarea.qtext{font:inherit;resize:vertical;min-height:84px}
 <dialog id="aiBuilderDialog" aria-labelledby="aiBuilderTitle">
   <button type="button" class="btn ai-close" id="aiBuilderClose" aria-label="Close build prompt">Close</button>
   <h2 id="aiBuilderTitle">Build this with AI</h2>
-  <p>Copy the starter prompt, then open ChatGPT or Claude and paste it in. The prompt contains only generic instructions, not your answers, metrics or connected account data.</p>
+  <p>Copy the starter prompt, then open ChatGPT or Claude (or another capable AI assistant) and paste it in. The prompt contains only generic instructions, not your answers, metrics or connected account data.</p>
   <label for="aiBuilderPrompt">Prompt preview</label>
   <textarea id="aiBuilderPrompt" readonly spellcheck="false"></textarea>
   <div class="ai-actions"><button type="button" class="btn primary" id="aiBuilderCopy">Copy prompt</button><a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT</a><a class="btn" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Open Claude</a><a class="btn" href="https://github.com/advancewithada-sketch/optimized-operations-hq" target="_blank" rel="noopener noreferrer">View GitHub template</a></div>
@@ -529,14 +548,14 @@ var INDUSTRIES=[
 var OCT='<svg class="oct toc-wire-logo" data-toc-wire-logo="" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><g fill="none" stroke="#0a0a0c" stroke-linecap="round"><line x1="90.137" y1="32.057" x2="29.863" y2="32.057" stroke-width="2.983"/><line x1="90.137" y1="32.057" x2="94.195" y2="91.705" stroke-width="3.184"/><line x1="90.137" y1="32.057" x2="60.000" y2="38.219" stroke-width="3.527"/><line x1="90.137" y1="32.057" x2="60.000" y2="73.904" stroke-width="2.791"/><line x1="25.805" y1="91.705" x2="29.863" y2="32.057" stroke-width="3.184"/><line x1="25.805" y1="91.705" x2="94.195" y2="91.705" stroke-width="3.385"/><line x1="25.805" y1="91.705" x2="60.000" y2="38.219" stroke-width="3.728"/><line x1="25.805" y1="91.705" x2="60.000" y2="73.904" stroke-width="2.992"/><line x1="29.863" y1="32.057" x2="60.000" y2="38.219" stroke-width="3.527"/><line x1="29.863" y1="32.057" x2="60.000" y2="73.904" stroke-width="2.791"/><line x1="94.195" y1="91.705" x2="60.000" y2="38.219" stroke-width="3.728"/><line x1="94.195" y1="91.705" x2="60.000" y2="73.904" stroke-width="2.992"/></g></svg>';
 window.BOARD={
  id:"ohq",title:"The Optimized Operations HQ",brandSuffix:"Operations",secMins:10,
- hype:["Most ops dashboards are one more thing you update by hand. This one lives inside Claude, so your scheduled agents keep it current from the tools your business already runs on.",
+ hype:["Most ops dashboards are one more thing you update by hand. Rebuild it in your preferred AI workspace (ChatGPT, Claude or another assistant with scheduled agents), so authorized agents can help keep it current from the tools your business already runs on.",
   "Your SOPs, team hours, client hours, renewals and meeting actions sit on one page, so you can see what’s slipping without opening five tools.",
   "Every agent reports to Syncs after each run. If one fails, it shows up here the same day, before a client’s hours or a renewal slips past you.",
-  "Want a new column, a different view or one section gone? Ask Claude and it changes this board for you, only the change you asked for, and it shows you the list before it touches anything.",
-  "Your docs, sheets and time tracker stay where they are. Claude reads them and copies what matters onto this page. It never sends, edits or deletes anything for you.",
+  "Want a new column, a different view or one section gone? Ask your AI assistant and it changes this board for you, only the change you asked for, and it shows you the list before it touches anything.",
+  "Your docs, sheets and time tracker stay where they are. your AI assistant reads them and copies what matters onto this page. It never sends, edits or deletes anything for you.",
   "Setup is four steps and takes under 2 hours. Your answers in step 1 get reused in every later step, so it gets faster as you go."],
  quizHello:"Four quick questions. Every prompt on this board reuses your answers, so you never type your business details twice.",
- step2Guide:"Step 2 connects the tools your business already runs on. Claude only reads them. It never sends, edits or deletes anything.",
+ step2Guide:"Step 2 connects the tools your business already runs on. Your approved AI assistant should read them only. It should not send, edit or delete anything in your connected source tools.",
  steps:[[1,"About your business","Name, industry, team and what eats your week",8],[2,"Connect your tools","Docs, time tracker, calendar and accounting",15],[3,"Set up your sections","Pick your sections and fill each one from what you already have",0],[4,"Turn on Syncs","Which automations run, when, and what they report",15]],
  quiz:[
   {k:"names",t:"First, what should your board be called?",h:"It goes at the top of the page. Leave the first box empty to keep The Optimized Operations HQ.",type:"text",f:[["board","Board name","The Optimized Operations HQ"],["biz","Business name",""],["tz","Time zone","e.g. Toronto (Eastern)"]]},
@@ -551,7 +570,7 @@ window.BOARD={
   sops:{name:"SOPs",group0:"Run the business",col:"sops",group:"area",empty:"No SOPs on the board yet",
    why:"Every process you’ve written down, with who owns it and when it was last checked, so your team finds the right one without asking you.",
    need:"<b>Where your SOPs live now</b>: Google Docs, Notion or a folder. Nothing gets moved.",
-   steps:["Copy the prompt and paste in the link to your SOP folder or page.","Claude lists the titles and links here. Your docs stay where they are.","Give each SOP an owner, then mark the section done."],
+   steps:["Copy the prompt and paste in the link to your SOP folder or page.","your AI assistant lists the titles and links here. Your docs stay where they are.","Give each SOP an owner, then mark the section done."],
    prompt:function(a){return "My SOPs live here: [paste the folder or page link]\n\nRead the list of SOP titles there (titles and links only, not the full text) and add one entry per SOP. Leave owner and last reviewed empty if the doc doesn't say."},
    fields:[["title","SOP"],["area","Area","Admin, Clients, Finance, Marketing or Team","select",["Admin","Clients","Finance","Marketing","Team","Other"]],["owner","Owner"],["link","Link","the doc's URL","url"],["reviewed","Last reviewed","YYYY-MM-DD","date"]]},
   rhythm:{name:"Operating rhythm",group0:"Run the business",col:"rhythm",group:"every",empty:"No recurring admin listed yet",
@@ -563,7 +582,7 @@ window.BOARD={
   actions:{name:"Meeting actions",group0:"Run the business",col:"actions",group:"status",empty:"No meeting actions yet",
    why:"Every action item from your meetings, with an owner and a due date, so nothing agreed on a call gets lost.",
    need:"<b>Where your meeting notes live</b>: Google Docs, Notion or a notetaker.",
-   steps:["Copy the prompt and point Claude at last week’s meeting notes.","Check the owners and dates it copied in.","Turn on the daily copy in step 4 so new actions arrive by themselves."],
+   steps:["Copy the prompt and point your AI assistant at last week’s meeting notes.","Check the owners and dates it copied in.","Turn on the daily copy in step 4 so new actions arrive by themselves."],
    prompt:function(a){return "My meeting notes from the last 2 weeks are here: [paste the link or say which notetaker]\n\nCopy each action item that has an owner. Use the wording from the notes as written. Set status to \"Open\"."},
    fields:[["action","Action"],["owner","Owner"],["due","Due","YYYY-MM-DD","date"],["meeting","Meeting"],["status","Status","Open or Done","select",["Open","Done"]]]},
   team:{name:"Team and capacity",group0:"People and clients",col:"team",empty:"Nobody on the team list yet",
@@ -576,7 +595,7 @@ window.BOARD={
   clients:{name:"Client hours",group0:"People and clients",col:"client_hours",empty:"No client hours yet",
    why:"Hours used against each client’s package this month, so you see who’s over before the invoice goes out.",
    need:"<b>A time tracker</b> (Toggl, Harvest, Clockify or Timing) or a sheet where hours get logged.",
-   steps:["Add each client and the hours in their package.","Copy the prompt so Claude pulls this month’s hours from your tracker.","Turn on the daily client hours sync in step 4."],
+   steps:["Add each client and the hours in their package.","Copy the prompt so your AI assistant pulls this month’s hours from your tracker.","Turn on the daily client hours sync in step 4."],
    prompt:function(a){return "My hours are tracked in [Toggl / Harvest / Clockify / Timing / my sheet: paste the link].\n\nFor each client, add this month's hours used. I'll give you each client's package hours: [client: hours]. Use only hours that are in the tracker."},
    fields:[["client","Client"],["plan","Package hours","a number","number"],["used","Used this month","a number","number"],["month","Month","YYYY-MM"],["source","From","Toggl, Harvest, Timing or a sheet"]],
    stats:function(R){var o=R.filter(function(r){return +r.used>+r.plan&&+r.plan>0}).length;return [[String(R.length),"clients tracked"],[String(o),"over their hours"]]}},
@@ -590,7 +609,7 @@ window.BOARD={
   kpis:{name:"KPIs",group0:"Money and numbers",col:"kpis",group:"metric",empty:"No numbers on the board yet",
    why:"The few numbers you run the business on, week by week, so you see a dip while there’s still time to act.",
    need:"Three to five numbers you already check, and where each one comes from.",
-   steps:["Pick three to five numbers. Revenue, hours billed and new leads are common.","Set a weekly target for each.","Add this week’s actual, or ask Claude to pull it from the source."],
+   steps:["Pick three to five numbers. Revenue, hours billed and new leads are common.","Set a weekly target for each.","Add this week’s actual, or ask your AI assistant to pull it from the source."],
    prompt:function(a){return "These are the numbers I run my business on, with where each comes from:\n[metric: source]\n\nAdd this week's actual for each one, read from its source. If you can't read a number, leave it empty and tell me."},
    fields:[["metric","Metric"],["target","Target"],["actual","Actual"],["week","Week of","YYYY-MM-DD","date"],["source","Source"]]}},
  tips:{sops:"Start with the five processes people ask you about most. Those are the questions that interrupt you.",
@@ -617,7 +636,7 @@ var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){r
 function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
 function put(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
 function toast(m){var t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){t.hidden=true},2400)}
-function copy(text){try{navigator.clipboard.writeText(text).then(function(){toast("Copied. Paste it into Claude.")},function(){sel()})}catch(e){sel()}
+function copy(text){try{navigator.clipboard.writeText(text).then(function(){toast("Copied. Paste it into your AI assistant.")},function(){sel()})}catch(e){sel()}
   function sel(){var p=document.querySelector(".prompt");if(p){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);toast("Press Cmd+C to copy")}}}
 function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function when(iso){var d=new Date(iso);if(isNaN(d))return esc(iso||"");var m=Math.round((Date.now()-d)/6e4);if(m<60)return m<1?"just now":m+" min ago";var h=Math.round(m/60);if(h<24)return h+"h ago";return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
@@ -648,7 +667,7 @@ var ST=get("setup",{a:{},steps:{},secs:{},autos:[],off:false,hid:false});
 function save(){put("setup",ST);render()}
 function A(){return ST.a||{}}
 function boardTitle(){return (A().board||"").trim()||C.title}
-function strictP(p){return p+"\n\n---\nRules (follow every one, every time):\n"+
+function strictP(p){return p+"\n\nOnly use scheduled agents and connectors supported by my chosen AI workspace. Verify access first and ask before connecting anything; do not claim a connection or sync until confirmed. Use my own Google Sheet as the source of truth.\n\n---\nRules (follow every one, every time):\n"+
  "1. Do exactly what this message asks and nothing else. No extra sections, features, buttons, wording or ideas I didn't ask for.\n"+
  "2. Don't change "+C.title+"'s design. Keep the layout, fonts, colours, spacing, labels and section names exactly as they are. Several people use this board, so it has to look and work the same for all of us.\n"+
  "3. Use only the collection names, field names and formats written in this message. Don't rename, add or remove any.\n"+
@@ -660,9 +679,9 @@ var LINK="[the link to this board]";
 function aboutLine(){var a=A(),b=[];if(a.biz)b.push("My business: "+a.biz+(a.industry?" ("+indName(a.industry).toLowerCase()+")":"")+".");else if(a.industry)b.push("My business: "+indName(a.industry).toLowerCase()+".");
   if(a.team)b.push("Who does the work: "+a.team.charAt(0).toLowerCase()+a.team.slice(1)+".");if(a.tz)b.push("Time zone: "+a.tz+".");(C.aboutExtra?C.aboutExtra(a):[]).forEach(function(x){b.push(x)});return b.length?b.join(" ")+"\n\n":""}
 var FEED="At the end of every run, add one report to the \"sync_feed\" collection: at (the time), job, by (this task's name), status (ok, warning or error), summary (one plain line), detail. That's how "+C.title+" shows the run worked.";
-function intro(){return "I use "+C.title+", a dashboard published as a Claude artifact: "+LINK+"\n\n"+aboutLine()}
+function intro(){return "I use "+C.title+", a dashboard copied from the public template: "+LINK+"\n\n"+aboutLine()}
 function secPrompt(k){var s=C.sections[k];return strictP(intro()+s.prompt(A())+"\n\nPut each one in the dashboard's \""+s.col+"\" collection with these fields: "+s.fields.map(function(f){return f[0]+(f[2]?" ("+f[2]+")":"")}).join(", ")+".")}
-function autoPrompt(x){return strictP(intro()+"Set up a scheduled task in Claude that "+x.does+" "+x.when+".\n\nIt writes into the dashboard's "+x.where+".\n\n"+FEED+"\n\nI've never set up a scheduled task before. Walk me through it one step at a time and wait for me to say \"done\" after each step.")}
+function autoPrompt(x){return strictP(intro()+"If my AI assistant supports scheduled agents, help me set up a scheduled task that "+x.does+" "+x.when+".\n\nIt writes into the dashboard's "+x.where+".\n\n"+FEED+"\n\nI've never set up a scheduled task before. Walk me through it one step at a time and wait for me to say \"done\" after each step.")}
 function indName(k){var x=INDUSTRIES.filter(function(i){return i[0]===k})[0];return x?x[1]:k==="other"?"Something else":""}
 
 /* ---------- which sections this person uses ---------- */
@@ -684,8 +703,8 @@ function mascot(t,cls){return '<div class="mascot'+(cls?" "+cls:"")+'"><span cla
 /* ---------- the four numbered steps ---------- */
 function guide(nx){return nx===1?(C.step1Guide||"Step 1 is about your business. Every later step and every prompt reuses these answers."):nx===2?C.step2Guide:nx===3?"Step 3: pick the sections you'll use, then set each one up. Mark a section done when it's filled.":nx===4?"Last step: choose which automations run and when. Each one reports to Syncs after every run.":"All four steps are done."}
 function stepper(){if(ST.off)return "";var nx=nextStep(),dn=[1,2,3,4].filter(stepDone).length,P=picked(),sm=P.filter(function(k){return ST.secs[k]}).length,lf=left();
-  if(ST.hid)return '<section class="obstep compact" aria-label="Setup"><span class="obk">Setup: '+dn+" of 4 steps, "+sm+" of "+P.length+' sections</span>'+(nx?'<button type="button" class="btn" data-obstep="'+nx+'">Step '+nx+": "+esc(C.steps[nx-1][1])+"</button>":"")+'<button type="button" class="lnk" data-show>Show all steps</button><button type="button" class="lnk" data-finish style="margin-left:auto">I’m done with setup. Hide all setup markers</button></section>';
-  return '<section class="obstep" aria-label="Set up your board"><div class="obtop">'+(nx?hypeHTML():mascot("Every step is done. Press the button on the right and the setup markers disappear.","m-sm m-intro"))+'<button type="button" class="sbtn solid obdone" data-finish><span class="tag">Done</span>I’m done with setup. Hide all setup markers</button></div>'+
+  if(ST.hid)return '<section class="obstep compact" aria-label="Setup"><span class="obk">Setup: '+dn+" of 4 steps, "+sm+" of "+P.length+' sections</span>'+(nx?'<button type="button" class="btn" data-obstep="'+nx+'">Step '+nx+": "+esc(C.steps[nx-1][1])+"</button>":"")+'<button type="button" class="lnk" data-show>Show all steps</button><button type="button" class="lnk toc-done-cta" data-finish style="margin-left:auto">I’m done with setup. Hide all setup markers</button></section>';
+  return '<section class="obstep" aria-label="Set up your board"><div class="obtop">'+(nx?hypeHTML():mascot("Every step is done. Press the button on the right and the setup markers disappear.","m-sm m-intro"))+'<button type="button" class="sbtn solid obdone toc-done-cta" data-finish><span class="tag">Done</span>I’m done with setup. Hide all setup markers</button></div>'+
   '<ol class="obsteps">'+C.steps.map(function(s){var n=s[0],d=stepDone(n),cur=n===nx;return '<li class="obs '+(d?"done":cur?"next":"todo")+'"><button type="button" data-obstep="'+n+'" aria-current="'+(cur?"step":"false")+'"><span class="obn">'+(d?"✓":n)+'</span><span class="obt"><b>'+esc(s[1])+"</b><small>"+esc(s[2])+'</small><small class="obmin">About '+fmtMin(mins(n))+'</small></span><span class="obst">'+(d?"Done · change":cur?"Start":"Step "+n)+"</span></button></li>"}).join("")+"</ol>"+
   (nx?'<p class="obguide">'+esc(guide(nx))+"</p>":"")+
   '<div class="obfoot"><span class="small muted">'+dn+" of 4 steps done · "+sm+" of "+P.length+" sections marked done"+(nx?" · about "+fmtMin(lf)+" left":"")+(lf>120?" (over the 2-hour limit: pick fewer sections in step 3)":"")+'</span><button type="button" class="lnk" data-hide>Hide</button></div>'+
@@ -712,12 +731,12 @@ function quiz(){var Q=C.quiz,a=Object.assign({},A()),i=0;
   show()}
 
 function step2(){var a=A(),cur=ST.tools||[];
-  openModal(head("Step 2 · "+C.steps[1][1])+'<div class="qbody">'+mascot(C.step2Guide,"m-sm")+"<h3>Which of these do you use?</h3><p>Pick all that apply. Claude only reads them.</p>"+
+  openModal(head("Step 2 · "+C.steps[1][1])+'<div class="qbody">'+mascot(C.step2Guide,"m-sm")+"<h3>Which of these do you use?</h3><p>Pick all that apply. Your approved AI assistant should read them only.</p>"+
    '<div class="pick">'+C.tools.map(function(t){return '<label><input type="checkbox" data-t="'+esc(t[0])+'"'+(cur.indexOf(t[0])>=0?" checked":"")+"><span><b>"+esc(t[0])+"</b>"+esc(t[1])+"</span></label>"}).join("")+"</div>"+
-   '<p>Then copy this into Claude. It checks which of your tools are connected and walks you through the rest.</p><div class="prompt" id="p2"></div>'+
+   '<p>Then copy this into your AI assistant. It checks which of your tools are connected and walks you through the rest.</p><div class="prompt" id="p2"></div>'+
    '<div class="qnav"><button type="button" class="btn" data-cp>Copy the prompt</button><button type="button" class="btn primary" data-ok>They’re connected. Step 2 done</button></div></div>');
   var m=$("modal");function upd(){var L=[].slice.call(m.querySelectorAll("[data-t]:checked")).map(function(x){return x.dataset.t});ST.tools=L;put("setup",ST);
-    m.querySelector("#p2").textContent=strictP(intro()+"I'm setting up "+C.title+". I use: "+(L.length?L.join(", "):"[pick your tools above]")+".\n\nCheck which of these are already connected to Claude as connectors. For any that aren't, walk me through connecting it, one step at a time, and wait for me to say \"done\" after each step.\n\nClaude only reads these tools for this board. It never posts, sends, assigns or deletes anything in them.")}
+    m.querySelector("#p2").textContent=strictP(intro()+"I'm setting up "+C.title+". I use: "+(L.length?L.join(", "):"[pick your tools above]")+".\n\nCheck which of these are available via supported connectors in my AI workspace and ask for approval before connecting. For any that aren't, walk me through connecting it, one step at a time, and wait for me to say \"done\" after each step.\n\nClaude only reads these tools for this board. It never posts, sends, assigns or deletes anything in them.")}
   m.querySelectorAll("[data-t]").forEach(function(x){x.onchange=upd});upd();
   m.querySelector("[data-cp]").onclick=function(){copy(m.querySelector("#p2").textContent)};
   m.querySelector("[data-ok]").onclick=function(){ST.steps[2]=true;save();closeModal();toast("Step 3 is next: pick your sections.")}}
@@ -730,9 +749,9 @@ function step3(){var P=picked(),R=recommended();
     ST.pick=L;ST.steps[3]=true;save();closeModal();var f=L.filter(function(k){return !ST.secs[k]})[0];if(f)go(f)}}
 
 function step4(){var cur=ST.autos||[];
-  openModal(head("Step 4 · "+C.steps[3][1])+'<div class="qbody">'+mascot("Pick the automations you want. Each one is a scheduled task in Claude, and each one reports to Syncs after it runs.","m-sm")+"<h3>Which automations should run?</h3>"+
+  openModal(head("Step 4 · "+C.steps[3][1])+'<div class="qbody">'+mascot("Pick the automations you want. Each one is a scheduled task in your AI assistant, and each one reports to Syncs after it runs.","m-sm")+"<h3>Which automations should run?</h3>"+
    '<div class="pick">'+C.autos.map(function(x){return '<label><input type="checkbox" data-a="'+x.k+'"'+(cur.indexOf(x.k)>=0?" checked":"")+"><span><b>"+esc(x.name)+"</b>"+esc(x.blurb)+" <i>"+esc(x.when)+"</i></span></label>"}).join("")+"</div>"+
-   '<p>Copy one prompt per automation into Claude. Set them up one at a time.</p><div id="p4"></div>'+
+   '<p>Copy one prompt per automation into your AI assistant. Set them up one at a time.</p><div id="p4"></div>'+
    '<div class="qnav"><span></span><button type="button" class="btn primary" data-ok>They’re set up. Step 4 done</button></div></div>');
   var m=$("modal");function upd(){var L=[].slice.call(m.querySelectorAll("[data-a]:checked")).map(function(x){return x.dataset.a});ST.autos=L;put("setup",ST);
     m.querySelector("#p4").innerHTML=C.autos.filter(function(x){return L.indexOf(x.k)>=0}).map(function(x){return '<div class="row" style="justify-content:space-between;margin:8px 0 4px"><b>'+esc(x.name)+'</b><button type="button" class="btn" data-cpa="'+x.k+'">Copy prompt</button></div><div class="prompt">'+esc(autoPrompt(x))+"</div>"}).join("")||'<p class="small muted">Pick at least one to see its prompt.</p>';
@@ -753,7 +772,7 @@ function go(k){TAB=k;try{history.replaceState(null,"","#"+k)}catch(e){}render();
 function setupCard(k){var s=C.sections[k],m=!!ST.secs[k];
   return '<div class="setup '+(m?"st-done":"st-none")+'"><div class="su-top"><span class="chip setupchip">'+(m?"Set up":"Not set up yet")+'</span><span class="su-k">'+esc(s.name)+"</span></div><h3>"+esc(s.empty)+"</h3><p>"+esc(s.why)+'</p><p class="su-need">You need: '+s.need+'</p><ol class="su-steps">'+s.steps.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>"+
    (C.sections[k].extra?C.sections[k].extra(A()):"")+
-   '<div class="su-act"><button type="button" class="sbtn" data-cps="'+k+'"><span class="tag">Set up</span>Copy the prompt for Claude</button><button type="button" class="sbtn" data-add="'+k+'"><span class="tag">Set up</span>+ Add by hand</button><button type="button" class="sbtn'+(m?" done":"")+'" data-mark="'+k+'"><span class="tag">'+(m?"Done":"Set up")+"</span>"+(m?"Marked done":"Mark this section done")+"</button></div></div>"}
+   '<div class="su-act"><button type="button" class="sbtn" data-cps="'+k+'"><span class="tag">Set up</span>Copy the prompt for your AI assistant</button><button type="button" class="sbtn" data-add="'+k+'"><span class="tag">Set up</span>+ Add by hand</button><button type="button" class="sbtn'+(m?" done":"")+'" data-mark="'+k+'"><span class="tag">'+(m?"Done":"Set up")+"</span>"+(m?"Marked done":"Mark this section done")+"</button></div></div>"}
 function table(k,R){var s=C.sections[k],cols=s.fields.filter(function(f){return !f[5]});
   return '<div class="tw"><table><thead><tr>'+cols.map(function(f){return "<th>"+esc(f[1])+"</th>"}).join("")+'<th aria-label="Delete"></th></tr></thead><tbody>'+R.map(function(r){return "<tr>"+cols.map(function(f){var v=r[f[0]];return "<td>"+(/^https?:\/\//.test(v||"")?'<a href="'+esc(v)+'" target="_blank" rel="noopener">Open</a>':esc(v))+"</td>"}).join("")+'<td><button type="button" class="lnk del" data-del="'+k+"|"+esc(r.id)+'" aria-label="Delete row">Delete</button></td></tr>'}).join("")+"</tbody></table></div>"}
 function sectionHTML(k){var s=C.sections[k],R=rows(s.col);if(s.sort)R.sort(s.sort);
@@ -780,7 +799,7 @@ function setMode(mode){
   render();
 }
 function render(){
-  $("heroSetup").hidden=MODE==="sample";$("quizBtn").hidden=MODE==="sample";
+  $("heroSetup").hidden=MODE==="sample";$("quizBtn").hidden=MODE==="sample";$("quizBtn").textContent=ST.off?"Show setup":"Your answers";
   var bt=boardTitle(),w=bt.split(/\s+/);$("boardName").innerHTML=w.length>1?esc(w.slice(0,-1).join(" "))+" <em>"+esc(w[w.length-1])+"</em>":esc(bt);document.title=bt;
   $("brandLine").textContent=((A().biz||"").trim()||"Your business")+" · "+C.brandSuffix;
   var hs=stepper();if($("heroSetup").dataset.h!==hs){$("heroSetup").innerHTML=hs;$("heroSetup").dataset.h=hs}
@@ -797,10 +816,10 @@ document.addEventListener("click",function(e){var t=e.target.closest("button,[da
   if(MODE==="sample"&&!d.tab&&!d.goto)return;
   if(d.hype!==undefined){hypeI=(hypeI+1)%C.hype.length;var w=t.closest(".m-hype");if(w)w.outerHTML=hypeHTML();return}
   if(d.obstep)openStep(+d.obstep);else if(d.tab)go(d.tab);else if(d.goto)go(d.goto);
-  else if(d.add)addForm(d.add);else if(d.cps){var p=secPrompt(d.cps);openModal(head("Prompt for "+C.sections[d.cps].name)+'<div class="qbody"><p>Paste this into Claude. It shows you the list of changes and waits for your yes.</p><div class="prompt">'+esc(p)+'</div><div class="qnav"><span></span><button type="button" class="btn primary" id="cpb">Copy</button></div></div>');$("cpb").onclick=function(){copy(p)}}
+  else if(d.add)addForm(d.add);else if(d.cps){var p=secPrompt(d.cps);openModal(head("Prompt for "+C.sections[d.cps].name)+'<div class="qbody"><p>Paste this into your AI assistant. It shows you the list of changes and waits for your yes.</p><div class="prompt">'+esc(p)+'</div><div class="qnav"><span></span><button type="button" class="btn primary" id="cpb">Copy</button></div></div>');$("cpb").onclick=function(){copy(p)}}
   else if(d.mark){ST.secs[d.mark]=!ST.secs[d.mark];save();if(ST.secs[d.mark]){var nx=picked().filter(function(k){return !ST.secs[k]})[0];toast(nx?"Marked done. Next: "+C.sections[nx].name:"Every section is done.")}}
   else if(d.del){var x=d.del.split("|");delRow(C.sections[x[0]].col,x[1])}
-  else if(d.finish!==undefined){ST.off=true;save();toast("Setup markers hidden. Bring them back with Your answers.")}
+  else if(d.finish!==undefined){ST.off=true;save();toast("Setup markers hidden. Use Show setup to restore them.")}
   else if(d.hide!==undefined){ST.hid=true;save()}else if(d.show!==undefined){ST.hid=false;save()}
   else if(t.id==="quizBtn"){if(ST.off){ST.off=false;ST.hid=false;save()}quiz()}
   else if(d.phases!==undefined){var a=A(),pt=C.projectTypes.filter(function(x){return x[0]===a.ptype})[0];if(!pt)return;pt[2].forEach(function(ph,i){addRow("milestones",{milestone:ph,project:a.project||"",phase:String(i+1),due:"",status:"Not started"})});toast("Added "+pt[2].length+" starter phases. Rename or delete any.")}});
