@@ -13,3 +13,5 @@ A public, fictional operations dashboard template by [The Optimized CEO](https:/
 - Team capacity, client cap and Weekly Work Recap, tool renewals within 30 days, KPIs with sources.
 - Top-right Sync Feed: hourly report strip, clickable report details and canonical Full feed. Illustrative runs clearly labelled; no missed runs inferred from absent reports.
 The authentic animated octahedron offers practical guidance. **Done** hides setup guides; **Show setup** restores them without changing data or verifying any connection.
+
+Use **Start here ↓** immediately above About your business to open quiz step 1. ‘Explore my other dashboards’ links to the other public templates and offers a user-triggered, sandboxed live fictional preview (not a screenshot). Dismiss it with X; the preference is browser-local.
