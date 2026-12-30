@@ -1,6 +1,6 @@
 # The Optimized Operations HQ
 
-A dashboard template from [The Optimized CEO](https://www.theoptimized.ceo/guides). The board brings your operations into one place: SOPs, team and client work, hours, tools, KPIs, actions and Syncs. This is the starter version, not a live client account.
+A dashboard template from [The Optimized CEO](https://www.theoptimized.ceo/guides). The board brings your operations into one place: Tasks, SOPs, meeting decisions and actions, team capacity, client hours, tool renewals, KPIs and Syncs. This is the starter version, not a live client account.
 
 ## Start here
 
@@ -18,3 +18,8 @@ This is an empty starter template, not an active integration. Database access, c
 
 Made by Ada, Fractional COO, at [The Optimized CEO](https://www.theoptimized.ceo).
 The rotating black wireframe octahedron offers practical setup guidance in speech bubbles. Use the green **Done** control to hide setup markers and **Show setup** to bring the guides back; hiding them never verifies a connection or changes your data.
+
+
+## Explore the fictional studio
+
+Select Sample data to open Tasks first. Twelve fictional tasks include routine admin, invoicing, payroll, month-end close, meeting-derived actions and monthly SOP reviews. Search or filter by owner, status, type and due range; select a task to view its details, and follow related SOP links. SOP Watch illustrates a weekly evidence review: drift, recurring questions that need a new SOP, and monthly reviews due. The sample also shows five team members, four client hour recaps, six tools and five KPIs. All sample records and Syncs are illustrative; no reminders, scheduled agents, account connections or source updates are running. Setup data stays separate and local until you explicitly configure an authorized shared source.
